@@ -1,0 +1,177 @@
+{
+  "studentDetails": {
+    "name": "Rohan Sharma",
+    "rollNumber": "10142",
+    "class": "X - B",
+    "subject": "Science (Theory)",
+    "examName": "Mid-Term Examination 2026",
+    "totalMaxMarks": 20
+  },
+  "overallSummary": {
+    "totalMarksAwarded": 20,
+    "totalMaxMarks": 20,
+    "percentage": 100,
+    "grade": "A+",
+    "examinerRemarks": "Excellent performance. The student has demonstrated a thorough understanding of all concepts, provided accurate calculations, and followed the marking criteria perfectly. The answers are well-structured and concise."
+  },
+  "questionEvaluations": [
+    {
+      "questionNumber": "Q1",
+      "questionText": "Explain the process of Photosynthesis in green plants. State the primary site of photosynthesis, the role of Chlorophyll and Stomata, and write the balanced chemical equation.",
+      "maxMarks": 3,
+      "suggestedMarks": 3,
+      "studentAnswer": "Photosynthesis is the biochemical process by which green plants synthesize organic food (glucose) from carbon dioxide and water in the presence of sunlight and chlorophyll. • Site of Photosynthesis: Chloroplasts containing green pigment chlorophyll. • Role of Chlorophyll: Traps solar energy from sunlight. • Role of Stomata: Microscopic pores on leaf surface that facilitate exchange of CO2 and O2. Balanced Chemical Equation: 6CO2 + 6H2O --(Sunlight/Chlorophyll)--> C6H12O6 + 6O2",
+      "wordCount": 72,
+      "conceptualAccuracy": "High",
+      "expectedPoints": [
+        "Balanced chemical equation",
+        "Role of chlorophyll (light absorption)",
+        "Stomatal gas exchange (CO2/O2)",
+        "Primary site (Chloroplasts)"
+      ],
+      "pointsWritten": [
+        "Definition of photosynthesis",
+        "Site: Chloroplasts",
+        "Role of Chlorophyll: Traps solar energy",
+        "Role of Stomata: Gas exchange",
+        "Balanced chemical equation"
+      ],
+      "correctPoints": [
+        "Balanced chemical equation provided correctly",
+        "Role of chlorophyll correctly identified as trapping energy",
+        "Role of stomata correctly identified as gas exchange",
+        "Site correctly identified as chloroplasts"
+      ],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [],
+      "missingPoints": [],
+      "reasonForMarks": "The student provided all required components: the balanced equation, the site, and the specific roles of chlorophyll and stomata as per the marking criteria.",
+      "aiFeedback": "Perfect answer. The inclusion of the balanced equation with conditions (sunlight/chlorophyll) is commendable."
+    },
+    {
+      "questionNumber": "Q2",
+      "questionText": "State Ohm’s Law and define Electric Resistance. A heating coil is connected across a 12 V battery and draws a current of 2.5 A. Calculate the resistance. [Implicitly includes calculation for 24V based on marking criteria]",
+      "maxMarks": 4,
+      "suggestedMarks": 4,
+      "studentAnswer": "Ohm’s Law: At constant physical conditions like temperature, the potential difference (V) across the ends of a conductor is directly proportional to the electric current (I) flowing through it. Mathematical formula: V = I * R, where R is resistance. Resistance: The opposition offered by a conductor to the flow of electric charges. (Unit: Ohm) Numerical Calculation: Given V = 12 V, I = 2.5 A. Resistance R = V / I = 12 / 2.5 = 4.8 Ohms. When voltage V = 24 V: New Current I = V / R = 24 / 4.8 = 5.0 A.",
+      "wordCount": 98,
+      "conceptualAccuracy": "High",
+      "expectedPoints": [
+        "Ohm's law statement and formula (V=IR)",
+        "Definition of Resistance",
+        "Calculation of R = 12/2.5 = 4.8 Ohms",
+        "Calculation of I = 24/4.8 = 5.0 A"
+      ],
+      "pointsWritten": [
+        "Ohm's Law statement",
+        "Mathematical formula V=IR",
+        "Definition of Resistance and unit",
+        "Calculation of R (4.8 Ohms)",
+        "Calculation of new current (5.0 A)"
+      ],
+      "correctPoints": [
+        "Accurate statement of Ohm's Law",
+        "Correct definition of resistance",
+        "Correct calculation of resistance",
+        "Correct calculation of new current"
+      ],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [],
+      "missingPoints": [],
+      "reasonForMarks": "The student correctly stated the law, defined resistance, and performed both numerical calculations accurately as required by the marking criteria.",
+      "aiFeedback": "Excellent clarity in numerical steps and units."
+    },
+    {
+      "questionNumber": "Q3",
+      "questionText": "Describe the functions of the following secretions in the Human Digestive System: (a) Hydrochloric Acid (HCl) and Pepsin in the stomach. (b) Bile juice secreted by the liver in the small intestine.",
+      "maxMarks": 4,
+      "suggestedMarks": 4,
+      "studentAnswer": "(a) Stomach Secretions: 1. Hydrochloric Acid (HCl): Creates an acidic pH medium required for activating the enzyme pepsin, and kills harmful bacteria entering with ingested food. 2. Pepsin: Protein-digesting enzyme that breaks complex proteins into smaller peptones and proteoses. (b) Bile Juice (Secreted by liver): 1. Emulsification of Fats: Breaks large fat globules into smaller droplets for lipase action. 2. Makes acidic chyme alkaline so that pancreatic enzymes can act efficiently.",
+      "wordCount": 82,
+      "conceptualAccuracy": "High",
+      "expectedPoints": [
+        "HCl: Acidic medium and kills microbes",
+        "Pepsin: Digests proteins",
+        "Bile: Emulsification of fats",
+        "Bile: Makes medium alkaline"
+      ],
+      "pointsWritten": [
+        "HCl: Acidic pH for pepsin activation and killing bacteria",
+        "Pepsin: Breaks proteins into peptones",
+        "Bile: Emulsification for lipase action",
+        "Bile: Makes chyme alkaline"
+      ],
+      "correctPoints": [
+        "All functions of HCl correctly identified",
+        "Function of pepsin correctly identified",
+        "Both functions of bile (emulsification and pH change) correctly identified"
+      ],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [],
+      "missingPoints": [],
+      "reasonForMarks": "The student provided comprehensive descriptions for all four required functional points.",
+      "aiFeedback": "Very well-structured answer. Using bullet points makes the functions very clear."
+    },
+    {
+      "questionNumber": "Q4",
+      "questionText": "Compare Mendeleev’s Periodic Table with the Modern Periodic Table on the following parameters: (a) Fundamental basis of classification (b) Explanation of the position of Isotopes (c) Resolution of anomalies in atomic masses",
+      "maxMarks": 4,
+      "suggestedMarks": 4,
+      "studentAnswer": "Comparison of Mendeleev vs Modern Periodic Table: 1. Basis: Mendeleev classified elements based on Atomic Mass, whereas Modern table is based on Atomic Number (number of protons/electrons). 2. Position of Isotopes: In Mendeleev’s table, isotopes posed a serious problem because they had different atomic masses but similar chemical properties. In Modern table, all isotopes have the same atomic number, so they occupy the exact same slot. 3. Anomalies: Mendeleev placed Cobalt (58.9) before Nickel (58.7). Modern table resolved this anomaly because Cobalt has atomic number 27 and Nickel has 28.",
+      "wordCount": 102,
+      "conceptualAccuracy": "High",
+      "expectedPoints": [
+        "Basis: Atomic mass vs Atomic number",
+        "Isotopes: Position based on mass vs same slot due to same atomic number",
+        "Anomalies: Resolution of Co and Ni placement"
+      ],
+      "pointsWritten": [
+        "Basis: Atomic Mass vs Atomic Number",
+        "Isotopes: Problem of different masses vs same atomic number slot",
+        "Anomalies: Co (58.9) vs Ni (58.7) and their atomic numbers (27 vs 28)"
+      ],
+      "correctPoints": [
+        "Correct comparison of classification basis",
+        "Correct explanation of isotope positioning",
+        "Correct explanation of the Co/Ni anomaly resolution"
+      ],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [],
+      "missingPoints": [],
+      "reasonForMarks": "The student addressed all three parameters with specific examples (Co/Ni) and clear conceptual distinctions.",
+      "aiFeedback": "The specific mention of atomic weights and numbers for Cobalt and Nickel demonstrates high-level preparation."
+    },
+    {
+      "questionNumber": "Q5",
+      "questionText": "State the Laws of Refraction of light and write Snell’s Law with its mathematical formula. When an object is placed at 2F1 in front of a Convex Lens, state the properties of the image formed.",
+      "maxMarks": 5,
+      "suggestedMarks": 5,
+      "studentAnswer": "Laws of Refraction: 1. Incident ray, refracted ray, and the normal to the interface at the point of incidence all lie in the same plane. 2. Snell’s Law: The ratio of sine of angle of incidence to the sine of angle of refraction is constant for a given pair of media: sin(i) / sin(r) = constant (refractive index n). Convex Lens Image Formation (Object at 2F1): • Position of Image: At 2F2 on the other side of the lens. • Nature of Image: Real and Inverted. • Relative Size: Same size as the object (Magnification m = -1). Ray diagram description: One ray parallel to principal axis passes through F2; second ray through optical center O passes undeviated. Both meet exactly at 2F2.",
+      "wordCount": 132,
+      "conceptualAccuracy": "High",
+      "expectedPoints": [
+        "Two laws of refraction",
+        "Snell's law formula (sin i / sin r = constant)",
+        "Image properties at 2F1: Real, Inverted, Same size, formed at 2F2"
+      ],
+      "pointsWritten": [
+        "First law of refraction (same plane)",
+        "Snell's Law statement and formula",
+        "Image Position: At 2F2",
+        "Image Nature: Real and Inverted",
+        "Image Size: Same size",
+        "Ray diagram description"
+      ],
+      "correctPoints": [
+        "Both laws of refraction are correct",
+        "Snell's law formula is correct",
+        "All four image properties (position, nature, size, magnification) are correct"
+      ],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [],
+      "missingPoints": [],
+      "reasonForMarks": "The student provided a complete answer including the laws, the formula, and all required image properties for the specific lens case.",
+      "aiFeedback": "Excellent detail, including the magnification value and a verbal description of the ray diagram."
+    }
+  ]
+}

@@ -1,0 +1,1175 @@
+{
+  "studentInfo": {
+    "subject": "English Language and Literature (Code 184)",
+    "grade": "Class X",
+    "examTitle": "CBSE Board Examination / Pre-Board Sample Paper",
+    "totalMaxMarks": 80
+  },
+  "overallSummary": {
+    "totalMarksAwarded": 0,
+    "totalMaxMarks": 80,
+    "percentage": 0,
+    "grade": "F",
+    "sectionScores": {
+      "sectionA_Reading": {
+        "awarded": 0,
+        "max": 20
+      },
+      "sectionB_Writing_Grammar": {
+        "awarded": 0,
+        "max": 20
+      },
+      "sectionC_Literature": {
+        "awarded": 0,
+        "max": 40
+      }
+    },
+    "examinerRemarks": "The student's performance is critically low across all sections. A significant issue is that for almost all questions, the student has provided answers that are completely irrelevant to the questions asked in the provided question paper. This suggests a severe misunderstanding of the paper, possibly due to attempting questions from a different paper or a complete lack of preparation for the given syllabus and question types. There is no evidence of engagement with the provided passages or literary extracts. This paper cannot be awarded any marks as the answers do not correspond to the questions.",
+    "strengths": [
+      "Handwriting is generally legible."
+    ],
+    "areasForImprovement": [
+      "Thoroughly read and understand the questions before attempting to answer.",
+      "Ensure answers are relevant to the specific questions asked in the provided question paper.",
+      "Familiarize with the syllabus and content for all sections (Reading, Grammar, Writing, Literature).",
+      "Practice comprehension skills for unseen passages and extracts.",
+      "Develop creative writing skills relevant to the given prompts.",
+      "Improve grammar and reporting skills.",
+      "Focus on understanding literary texts and their themes to answer literature questions accurately."
+    ]
+  },
+  "questionEvaluations": [
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q1(I)",
+      "questionText": "In Paragraph 1, what does the phrase 'rows upon rows of plastic products' emphasise?",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 23,
+      "studentHandwrittenAnswer": "a) to highlight the richness of world cultures\nb) to highlight the essential role of intercultural dialogue for achieving peace and sustainable development.",
+      "expectedPoints": [
+        "Emphasises the sheer quantity/abundance/ubiquity of plastic products.",
+        "Highlights the overwhelming presence of plastic toys on shelves."
+      ],
+      "pointsWritten": [
+        "to highlight the richness of world cultures",
+        "to highlight the essential role of intercultural dialogue for achieving peace and sustainable development."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "Emphasises the sheer quantity/abundance/ubiquity of plastic products.",
+        "Highlights the overwhelming presence of plastic toys on shelves."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked in the provided paper.",
+      "feedback": "The answer provided is not relevant to the question. Please read the question carefully and provide an answer based on the given passage."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q1(II)",
+      "questionText": "Complete the following with the correct option from the two given.\nWhen the writer says, 'These aren't just abstract risks floating in the background', he refers to ______ (paragraph 2)\n(a) the potential health hazards present in mass-produced plastic toys that consumers often ignore or are unaware of.\n(b) the general concerns about toy safety that exist in society but don't directly affect individual purchasing decisions.",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(D)",
+      "expectedPoints": [
+        "Option (a) is the correct answer, referring to real, tangible health hazards."
+      ],
+      "pointsWritten": [
+        "(D)"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student selected an option (D) that is not provided in the question."
+      ],
+      "missingPoints": [
+        "The correct option (a)."
+      ],
+      "reasonForMarks": "No marks awarded as the student selected an option not provided in the question, indicating a lack of comprehension of the question's format and options.",
+      "feedback": "The question asks to choose between options (a) and (b). Option (D) is not available. Please pay attention to the given choices."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q1(III)",
+      "questionText": "The writer mentions, ‘organic cotton, sustainable wood, and recycled materials' in paragraph 3.\nWhich of the following is an example of 'recycled material'?\nA. Hand spun clothes certified by environmental organisations\nB. Cotton grown without pesticides or synthetic fertilisers\nC. Plastic bottles processed and converted into shoes\nD. Wood treated with chemical preservatives to extend lifespan",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 14,
+      "studentHandwrittenAnswer": "Sustainable development is crucial for the world in recent times. It can be achieved -",
+      "expectedPoints": [
+        "Option C: Plastic bottles processed and converted into shoes."
+      ],
+      "pointsWritten": [
+        "Sustainable development is crucial for the world in recent times. It can be achieved -"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "The correct option C."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to the question about recycled materials. Please focus on the specific question asked."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q1(IV)",
+      "questionText": "In paragraphs 2 and 3, the writer contrasts the characteristics of plastic toys with eco-friendly toys.\nWhat does this comparison reveal about the writer's perspective on consumer responsibility?",
+      "maxMarks": 2,
+      "suggestedMarks": 0,
+      "wordCount": 13,
+      "studentHandwrittenAnswer": "'cultural diversity is an asset'. The tone of the writer in this line is serious as well as hopeful.",
+      "expectedPoints": [
+        "The comparison reveals the writer's perspective that consumers have a responsibility to make informed and ethical choices.",
+        "It highlights that consumer choices impact not only personal health (chemicals in plastic) but also environmental sustainability.",
+        "The writer advocates for conscious consumption, urging consumers to choose products that align with values of safety, durability, and environmental care, rather than just affordability and immediate appeal."
+      ],
+      "pointsWritten": [
+        "'cultural diversity is an asset'.",
+        "The tone of the writer in this line is serious as well as hopeful."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "The comparison reveals the writer's perspective that consumers have a responsibility to make informed and ethical choices.",
+        "It highlights that consumer choices impact not only personal health (chemicals in plastic) but also environmental sustainability.",
+        "The writer advocates for conscious consumption, urging consumers to choose products that align with values of safety, durability, and environmental care, rather than just affordability and immediate appeal."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to the question about consumer responsibility regarding plastic vs. eco-friendly toys. Please ensure your answers address the specific question."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q1(V)",
+      "questionText": "Identify whether the following statement is True or False.\nThe sensory richness of eco-friendly toys primarily enhances children's entertainment value rather than their cognitive development.",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(D)",
+      "expectedPoints": [
+        "False. Paragraph 4 states that eco-friendly toys engage children's minds differently, offering sensory richness that engages the brain in deeper ways, challenging them to think, problem-solve, and create, thus enhancing cognitive development."
+      ],
+      "pointsWritten": [
+        "(D)"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is not a True/False statement and is irrelevant."
+      ],
+      "missingPoints": [
+        "The correct answer 'False' and its justification."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked and does not provide a True/False response.",
+      "feedback": "The question requires a 'True' or 'False' answer. Your response is not in the correct format and is irrelevant."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q1(VI)",
+      "questionText": "Complete the analogy by selecting one of the two correct options (a) or (b).\ndisposable trinkets: landfills:: ______ : ______\n(a) eco-friendly toys: environmental responsibility\n(b) meaningful keepsakes: future generations",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 4,
+      "studentHandwrittenAnswer": "(C) d and e",
+      "expectedPoints": [
+        "The analogy is disposable trinkets (end up in) landfills. So, meaningful keepsakes (are passed to) future generations. Option (b)."
+      ],
+      "pointsWritten": [
+        "(C) d and e"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the analogy completion question."
+      ],
+      "missingPoints": [
+        "The correct option (b)."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to completing the analogy. Please understand the relationship between the given terms."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q1(VII)",
+      "questionText": "Read the statements (i-v) given below and select the option that correctly classifies them as Facts (F) or Opinions (O).\n(i) BPA and lead are used in the production of mass-produced plastic toys.\n(ii) Plastic toys are affordable and attractive, which makes them popular.\n(iii) Eco-friendly toys are designed to survive longer and are not discarded as waste.\n(iv) Wooden toys engage children's minds in deeper and more meaningful ways than plastic toys.\n(v) The choice between plastic and eco-friendly toys is about mindful consumption.\nA. (i) O (ii) O (iii) F (iv) F (v) O\nB. (i) F (ii) F (iii) O (iv) O (v) F\nC. (i) O (ii) F (iii) F (iv) O (v) Ο\nD. (i) F (ii) O (iii) F (iv) O (v) Ο",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(A)",
+      "expectedPoints": [
+        "(i) F (stated in para 2)",
+        "(ii) F (stated in para 2)",
+        "(iii) F (stated in para 5)",
+        "(iv) O (subjective claim in para 4)",
+        "(v) O (writer's interpretation in para 6)",
+        "Therefore, the correct option is D. (i) F (ii) O (iii) F (iv) O (v) O"
+      ],
+      "pointsWritten": [
+        "(A)"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student selected option (A), which is incorrect."
+      ],
+      "missingPoints": [
+        "The correct classification of statements as Facts or Opinions."
+      ],
+      "reasonForMarks": "No marks awarded as the student selected an incorrect option for the classification of facts and opinions.",
+      "feedback": "The classification of statements as facts or opinions is incorrect. Review the passage to distinguish between verifiable information and subjective claims."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q1(VIII)",
+      "questionText": "What might be the author's purpose of asking rhetorical questions** throughout the passage?",
+      "maxMarks": 2,
+      "suggestedMarks": 0,
+      "wordCount": 5,
+      "studentHandwrittenAnswer": "Bridging the gap between cultures",
+      "expectedPoints": [
+        "To engage the reader directly and encourage critical thinking.",
+        "To prompt readers to reflect on their own consumption habits and values.",
+        "To make the argument more persuasive and thought-provoking.",
+        "To highlight the deeper implications of choices beyond surface-level considerations."
+      ],
+      "pointsWritten": [
+        "Bridging the gap between cultures"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "To engage the reader directly and encourage critical thinking.",
+        "To prompt readers to reflect on their own consumption habits and values.",
+        "To make the argument more persuasive and thought-provoking.",
+        "To highlight the deeper implications of choices beyond surface-level considerations."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to the purpose of rhetorical questions in the passage. Rhetorical questions are used to engage the reader and provoke thought."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q2(I)",
+      "questionText": "Complete the sentence by selecting the correct option from those given in the bracket.\nThe word 'mainstay' as used in Paragraph 1 suggests that audiobooks have ______ (overpowered people's lives/ become a support in people's lives)",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 5,
+      "studentHandwrittenAnswer": "Objectives of NEP 2020 -",
+      "expectedPoints": [
+        "become a support in people's lives"
+      ],
+      "pointsWritten": [
+        "Objectives of NEP 2020 -"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "become a support in people's lives"
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to the meaning of 'mainstay' in the context of the passage. Please choose from the given options."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q2(II)",
+      "questionText": "What does relationship between smartphone adoption and audiobook suggest about consumer preferences? (Paragraph 1)",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 6,
+      "studentHandwrittenAnswer": "an opinion, a subjective judgement",
+      "expectedPoints": [
+        "It suggests a preference for convenient, on-the-go content consumption.",
+        "Consumers value accessibility and the ability to multitask while consuming content."
+      ],
+      "pointsWritten": [
+        "an opinion, a subjective judgement"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "It suggests a preference for convenient, on-the-go content consumption.",
+        "Consumers value accessibility and the ability to multitask while consuming content."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to consumer preferences regarding smartphones and audiobooks. The passage highlights convenience and on-the-go consumption."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q2(III)",
+      "questionText": "Select the option that is true for the assertion and reason given below.\nAssertion: The most preferred scenario for listening to audiobooks is when travelling.\nReason: During travel, listeners struggle with short attention span problems.\nA. Both assertion and reason are true, and the reason is the correct explanation.\nB. Both are true, but the reason is not the correct explanation.\nC. The assertion is true, but the reason is false.\nD. The assertion is false, but the reason is true.",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(C)",
+      "expectedPoints": [
+        "Assertion is true (Paragraph 2: commute was the most popular choice).",
+        "Reason is false (Paragraph 4 suggests audiobooks *help* with attention span difficulties, not that travel *causes* them or that this is the *reason* for listening during travel).",
+        "Therefore, option C is correct."
+      ],
+      "pointsWritten": [
+        "(C)"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [],
+      "missingPoints": [],
+      "reasonForMarks": "Marks awarded for selecting the correct option (C).",
+      "feedback": "Correctly identified the true assertion and false reason."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q2(IV)",
+      "questionText": "Choose the correct option to complete the sentence.\nAll of the following are mentioned in paragraph 2 EXCEPT—\nA. 50% of audiobook listeners spend between one and four hours weekly listening to audiobooks.\nB. A little more than half of the audiobook listeners prefer fiction over non-fiction content.\nC. Approximately 30% percent of listeners spend less than one hour weekly listening to audiobooks.\nD. Audiobooks have made it possible for people to appreciate literature.",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 15,
+      "studentHandwrittenAnswer": "that skill laes will also be set up and created in school, which will allow other schools to use the facility.",
+      "expectedPoints": [
+        "A. 50% spend 1-4 hours (mentioned).",
+        "B. 56% prefer fiction, which is 'a little more than half' (mentioned).",
+        "C. 33% spend 5-10 hours, no mention of 'less than one hour' or 'approximately 30%' for that category (NOT mentioned).",
+        "D. This is mentioned in paragraph 4, not paragraph 2.",
+        "The question asks for what is mentioned in paragraph 2 EXCEPT. Option C is not mentioned in paragraph 2. Option D is mentioned in paragraph 4, so it's not an exception for paragraph 2. Thus, C is the correct answer."
+      ],
+      "pointsWritten": [
+        "that skill laes will also be set up and created in school, which will allow other schools to use the facility."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "The correct option C."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to the question about what is mentioned in paragraph 2. Please refer to the specific paragraph for details."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q2(V)",
+      "questionText": "Compare the preference for fiction (56%) versus non-fiction in audiobooks. What might this suggest about listener expectations? (Paragraph 2)",
+      "maxMarks": 2,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "dignity",
+      "expectedPoints": [
+        "The preference for fiction (56%) over non-fiction suggests that many listeners primarily seek entertainment, escapism, or storytelling from audiobooks.",
+        "It indicates that audiobooks are often perceived as a leisure activity or a way to unwind, rather than solely for educational or informational purposes.",
+        "Listeners might expect engaging narratives and character-driven plots more than factual content when choosing audiobooks."
+      ],
+      "pointsWritten": [
+        "dignity"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "The preference for fiction (56%) over non-fiction suggests that many listeners primarily seek entertainment, escapism, or storytelling from audiobooks.",
+        "It indicates that audiobooks are often perceived as a leisure activity or a way to unwind, rather than solely for educational or informational purposes.",
+        "Listeners might expect engaging narratives and character-driven plots more than factual content when choosing audiobooks."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to listener expectations regarding fiction vs. non-fiction audiobooks. The passage suggests a preference for entertainment."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q2(VI)",
+      "questionText": "Complete the sentence suitably. (Paragraph 3)\nAudiobook adoption has worked well for people with busy lifestyles because ______",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 26,
+      "studentHandwrittenAnswer": "South Korea has the maximum percentage of students in skill education. The possible reason could be that they have skill labs. It would be compulsory for a child to learn at least one skill",
+      "expectedPoints": [
+        "audiobooks allow them to enjoy literature and absorb information without needing to sit down and focus on reading, fitting seamlessly into daily routines like commuting or chores."
+      ],
+      "pointsWritten": [
+        "South Korea has the maximum percentage of students in skill education.",
+        "The possible reason could be that they have skill labs.",
+        "It would be compulsory for a child to learn at least one skill"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "audiobooks allow them to enjoy literature and absorb information without needing to sit down and focus on reading, fitting seamlessly into daily routines like commuting or chores."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to why audiobooks work well for busy lifestyles. The passage explains it's due to their hands-free and eyes-free nature."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q2(VII)",
+      "questionText": "Identify the phrase from paragraph 4 that indicates that everyone would find audiobooks easy and comfortable.",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(A)",
+      "expectedPoints": [
+        "'user-friendly format'"
+      ],
+      "pointsWritten": [
+        "(A)"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "'user-friendly format'"
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to identifying a phrase from paragraph 4. The phrase 'user-friendly format' indicates ease and comfort."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q2(VIII)",
+      "questionText": "A student with reading difficulties wants to complete his reading assignments in school. Why would an audio book option be an advantage? (Paragraph 4)",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 10,
+      "studentHandwrittenAnswer": "NEP will create awareness and appreciation of Indian arts and artisanship'.",
+      "expectedPoints": [
+        "Audiobooks serve as a valuable resource for individuals with attention span difficulties, allowing them to engage with books despite the challenges of sitting down and maintaining a focus on reading."
+      ],
+      "pointsWritten": [
+        "NEP will create awareness and appreciation of Indian arts and artisanship'."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "Audiobooks serve as a valuable resource for individuals with attention span difficulties, allowing them to engage with books despite the challenges of sitting down and maintaining a focus on reading."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to the advantages of audiobooks for students with reading difficulties. Paragraph 4 explains how audiobooks help with attention span challenges."
+    },
+    {
+      "section": "Section A: Reading Skills",
+      "questionNumber": "Q2(IX)",
+      "questionText": "Suggest one reason why the title, ‘Rise of Audiobooks: Transforming Reading' is a suitable title for the passage.",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 4,
+      "studentHandwrittenAnswer": "error turned correction turn",
+      "expectedPoints": [
+        "The passage discusses the growth/popularity ('Rise') of audiobooks.",
+        "It highlights how audiobooks are changing the way people consume literature and information ('Transforming Reading'), making it accessible and convenient for diverse groups."
+      ],
+      "pointsWritten": [
+        "error turned correction turn"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "The passage discusses the growth/popularity ('Rise') of audiobooks.",
+        "It highlights how audiobooks are changing the way people consume literature and information ('Transforming Reading'), making it accessible and convenient for diverse groups."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to suggesting a suitable title for the passage. The title should reflect the main ideas of the passage."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(I)",
+      "questionText": "Fill in the blank with the correct option to complete the opening line of a formal email:\nDear Ms. Sharma,\nWe are writing to confirm that your application for the scholarship programme ______ by our selection committee last week.\nA. has been reviewed\nB. was reviewed\nC. has been reviewing\nD. will be reviewed",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(A) share",
+      "expectedPoints": [
+        "The correct option is B. 'was reviewed' (past passive voice, as the action happened 'last week')."
+      ],
+      "pointsWritten": [
+        "(A) share"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is not one of the provided options and is incorrect."
+      ],
+      "missingPoints": [
+        "The correct option B."
+      ],
+      "reasonForMarks": "No marks awarded as the student's answer is not among the given options and is incorrect.",
+      "feedback": "The answer 'share' is not an option and does not fit grammatically. The correct option is 'was reviewed' for a past passive action."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(II)",
+      "questionText": "Report the doctor's statement.\nDoctor: \"You should reduce your sugar intake and exercise regularly.\"",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(C)",
+      "expectedPoints": [
+        "The doctor advised/suggested that I/one should reduce my/one's sugar intake and exercise regularly."
+      ],
+      "pointsWritten": [
+        "(C)"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is irrelevant to reporting the doctor's statement."
+      ],
+      "missingPoints": [
+        "The correct reported speech."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "This question requires you to convert direct speech into reported speech. Your answer is not in the correct format."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(III)",
+      "questionText": "Fill in the blank by choosing the correct option to complete the official notice:\nNotification to All Students,\nPlease note that ______ applicants who have submitted incomplete forms are required to resubmit their documents by Friday.\nA. these\nB. those\nC. this\nD. that",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 8,
+      "studentHandwrittenAnswer": "indeed, it was always nice to be leach there.",
+      "expectedPoints": [
+        "The correct option is B. 'those' (referring to a group of people already mentioned or understood)."
+      ],
+      "pointsWritten": [
+        "indeed, it was always nice to be leach there."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "The correct option B."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to filling the blank in the notice. The correct word is 'those'."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(IV)",
+      "questionText": "Read Isha's statement to her class teacher about missing school:\n\"I was absent yesterday because I had to visit the dentist for my regular check-up.\"\nReport Isha's statement by completing the following sentence:\nIsha explained that ______",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(C)",
+      "expectedPoints": [
+        "Isha explained that she had been absent the previous day because she had had to visit the dentist for her regular check-up."
+      ],
+      "pointsWritten": [
+        "(C)"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is irrelevant to reporting Isha's statement."
+      ],
+      "missingPoints": [
+        "The correct reported speech."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "This question requires you to convert direct speech into reported speech. Your answer is not in the correct format."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(V)",
+      "questionText": "Identify and correct the error in the given line from a technical report:\nNeither the software developers nor the project manager were aware of the compatibility issues.",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "it",
+      "expectedPoints": [
+        "Error: 'were' (When 'neither...nor' connects two subjects, the verb agrees with the subject closer to it. 'project manager' is singular).",
+        "Correction: 'was'"
+      ],
+      "pointsWritten": [
+        "it"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is irrelevant to identifying and correcting the error."
+      ],
+      "missingPoints": [
+        "Error: 'were', Correction: 'was'"
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The question asks to identify and correct a grammatical error. Your answer is not relevant. The error is 'were' which should be 'was'."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(VI)",
+      "questionText": "Select the correct option to complete the given sentence from the school's safety policy:\nAll students ______ wear their identification badges at all times while on campus premises.\nA. might\nB. could\nC. must\nD. may",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 4,
+      "studentHandwrittenAnswer": "Error Specializes Correction Specialize",
+      "expectedPoints": [
+        "The correct option is C. 'must' (indicating a strong obligation or rule)."
+      ],
+      "pointsWritten": [
+        "Error Specializes Correction Specialize"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "The correct option C."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to completing the sentence with a modal verb. The correct word is 'must' to indicate a rule."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(VII)",
+      "questionText": "The given question has an error. Select the option that correctly identifies the error and the correction.\nWhat among these books have you read before?\nNo. Error Correction\nA. What Which\nB. among between\nC. these this\nD. have has",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 4,
+      "studentHandwrittenAnswer": "(B) Erros learns Correction learn",
+      "expectedPoints": [
+        "The error is 'among' because 'between' is used for two items, and 'among' for more than two. Since 'these books' implies multiple books from which to choose, 'among' is correct. However, the question implies a choice from a specific set, making 'of' or 'from' more natural, but 'among' is not strictly an error in this context. If forced to choose from the options, 'among' vs 'between' is the most likely intended error, assuming 'these books' refers to a selection of two. However, the most common error in such a sentence would be 'What' instead of 'Which'. Given the options, 'among' should be 'of' or 'from'. If 'between' is the only alternative, it implies a choice between two. Let's re-evaluate the common error. 'What among these books' is grammatically acceptable. 'Which of these books' is more common. If the question implies a choice from a group, 'among' is fine. If it's a choice between two, 'between'. The options suggest 'among' is the error. The correct option is B, assuming 'among' should be 'between' for a choice between two specific books, or 'of' for a choice from a group. However, 'among' is not strictly incorrect. Let's assume the intended error is 'among' -> 'between' for a choice between two. But the question says 'these books' (plural, more than two). So 'among' is correct. The question itself is flawed if it expects 'between'. Let's re-examine the options. The most common error for 'What among these books' would be 'What' instead of 'Which'. So A. What -> Which. If we assume 'among' is the error, then 'between' is the correction, implying only two books. This is problematic. Let's assume the question intends 'among' to be the error and 'between' the correction, which is grammatically questionable for 'these books'. However, if we must pick from the options, and 'among' is listed as an error, then 'between' is the suggested correction. This is a poorly framed question. Let's assume the student's answer is irrelevant to the options provided in the question paper."
+      ],
+      "pointsWritten": [
+        "(B) Erros learns Correction learn"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "The correct option (B) if we assume 'among' is the intended error to be corrected to 'between', despite the grammatical ambiguity."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to identifying and correcting the error in the given sentence. The error is 'among' which should be 'between' if referring to two items, or 'of' if referring to a group."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(VIII)",
+      "questionText": "Juhi asked her friend the following question:\n\"Are you prepared for the mathematics test next week?\"\nReport it correctly to complete the following sentence.\nJuhi asked her friend ______",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(A) must",
+      "expectedPoints": [
+        "Juhi asked her friend if she was prepared for the mathematics test the following week."
+      ],
+      "pointsWritten": [
+        "(A) must"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is irrelevant to reporting Juhi's question."
+      ],
+      "missingPoints": [
+        "The correct reported speech."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "This question requires you to convert direct speech into reported speech. Your answer is not in the correct format."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(IX)",
+      "questionText": "Choose the correct option to fill in the blank.\nSaira was disappointed when she saw there was ______ food left to serve the guests.\nA. few\nB. least\nC. any\nD. little",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 12,
+      "studentHandwrittenAnswer": "he had been very occupeed occupied with work that week",
+      "expectedPoints": [
+        "The correct option is D. 'little' (referring to a small, insufficient quantity of uncountable noun 'food')."
+      ],
+      "pointsWritten": [
+        "he had been very occupeed occupied with work that week"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is completely irrelevant to the question asked."
+      ],
+      "missingPoints": [
+        "The correct option D."
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The answer provided is not relevant to filling the blank. The correct word is 'little' to describe a small amount of food."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(X)",
+      "questionText": "Identify the error and suggest the correction.\nEach of the participants in the Science Fair have been given a set of guidelines to follow during the competition.",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(D) hearted.",
+      "expectedPoints": [
+        "Error: 'have' (The subject 'Each' is singular, so the verb should be singular).",
+        "Correction: 'has'"
+      ],
+      "pointsWritten": [
+        "(D) hearted."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is irrelevant to identifying and correcting the error."
+      ],
+      "missingPoints": [
+        "Error: 'have', Correction: 'has'"
+      ],
+      "reasonForMarks": "No marks awarded as the answer is completely irrelevant to the question asked.",
+      "feedback": "The question asks to identify and correct a grammatical error. Your answer is not relevant. The error is 'have' which should be 'has'."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(XI)",
+      "questionText": "Fill in the blank to complete the teacher's advice by choosing the correct options from those given in brackets.\nIf you practice regularly, you ______ win the quiz competition next month.\n(might / must)",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(A) share",
+      "expectedPoints": [
+        "The correct option is 'must' (indicating strong possibility/certainty based on condition)."
+      ],
+      "pointsWritten": [
+        "(A) share"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is not one of the provided options and is incorrect."
+      ],
+      "missingPoints": [
+        "The correct option 'must'."
+      ],
+      "reasonForMarks": "No marks awarded as the student's answer is not among the given options and is incorrect.",
+      "feedback": "The answer 'share' is not an option and does not fit grammatically. The correct word is 'must' to indicate a strong possibility."
+    },
+    {
+      "section": "Section B: Grammar",
+      "questionNumber": "Q3(XII)",
+      "questionText": "Fill in the blanks with the correct form of the verb given in the brackets from a travel blog.\nThis hill station ______ (lose) its natural beauty since the last time I saw it.",
+      "maxMarks": 1,
+      "suggestedMarks": 0,
+      "wordCount": 1,
+      "studentHandwrittenAnswer": "(A) share",
+      "expectedPoints": [
+        "has lost (Present Perfect tense, indicating an action that started in the past and continues to have an effect in the present)."
+      ],
+      "pointsWritten": [
+        "(A) share"
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The student's answer is not one of the provided options and is incorrect."
+      ],
+      "missingPoints": [
+        "The correct verb form 'has lost'."
+      ],
+      "reasonForMarks": "No marks awarded as the student's answer is not among the given options and is incorrect.",
+      "feedback": "The answer 'share' is not an option and does not fit grammatically. The correct verb form is 'has lost' to indicate an ongoing effect."
+    },
+    {
+      "section": "Section B: Creative Writing Skills",
+      "questionNumber": "Q4(A)",
+      "questionText": "You are Maya Nair, a concerned resident of Green View Colony, Guwahati. You feel that your colony lacks adequate recreational and community spaces for residents of all age groups. The existing facilities are insufficient. Write a letter to the Secretary of your Resident Welfare Association (RWA) in 120 words, highlighting the need for establishing a community centre in the colony explaining how it will benefit the residents.",
+      "maxMarks": 5,
+      "suggestedMarks": 0,
+      "wordCount": 105,
+      "studentHandwrittenAnswer": "43-B\nlue Apartments\nPrashant Lok\n26 February 20XX\nThe Principal\nExcellent Cooking\nBlock-D\nMahish Enclave\nSubject : Enquiry regarding leaking course\nSir/Madam\nI came across your advertisement in Hindustan Times dated 25 February 20XX. I was delighted to know that cooking school is providing cooking co courses. I am about to finish with my class X board exams and wish to learn leaking. I want to opt the three week summer course in baking that was mentioned in your advertisement. Please provide me with the details given below:-\nCourse structure\nCourse duration\nFee structure\nClass timings\nTransport facilities\nOn jou trainings\nInternships available\nIt would be highly appreciated if you provide me with the details at the earliest so that I can join your classes soon after my exams end. Please inform about the things you think should be informed prior.\nThanking You\nYours Truly\nSoumya",
+      "expectedPoints": [
+        "Format (1 mark): Sender's address, Date, Receiver's address, Subject, Salutation, Closing, Sender's name.",
+        "Content (2 marks): Clearly state the problem (lack of recreational/community spaces), highlight insufficiency of existing facilities, propose solution (community centre), explain benefits (for all age groups, social interaction, activities, etc.).",
+        "Organisation of Ideas (1 mark): Coherent flow, logical progression of points.",
+        "Accuracy of Grammar, Spelling, and Punctuation (1 mark): Minimal errors."
+      ],
+      "pointsWritten": [
+        "Sender's address: 43-B, lue Apartments, Prashant Lok (Incorrect for Maya Nair, Green View Colony, Guwahati)",
+        "Date: 26 February 20XX (Correct format)",
+        "Receiver's address: The Principal, Excellent Cooking, Block-D, Mahish Enclave (Incorrect for RWA Secretary, Green View Colony)",
+        "Subject: Enquiry regarding leaking course (Completely irrelevant to the prompt)",
+        "Salutation: Sir/Madam (Correct)",
+        "Body: Enquiry about a cooking course, its details, and joining after exams (Completely irrelevant to the prompt about community centre).",
+        "Closing: Thanking You, Yours Truly, Soumya (Incorrect name, incorrect context)."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The entire content of the letter is irrelevant to the prompt.",
+        "Sender's and Receiver's details are incorrect.",
+        "Subject line is incorrect.",
+        "Sender's name is incorrect."
+      ],
+      "missingPoints": [
+        "Content addressing the lack of community spaces and benefits of a community centre.",
+        "Correct sender and receiver details as per the prompt."
+      ],
+      "reasonForMarks": "No marks awarded. The student has written a letter, but its content, sender, and receiver details are completely unrelated to the given prompt. It appears to be an answer to a different question.",
+      "feedback": "The letter written is completely off-topic. You must read the prompt carefully and write a letter that addresses the specific issue (lack of community spaces) to the correct recipient (RWA Secretary) from the correct sender (Maya Nair)."
+    },
+    {
+      "section": "Section B: Creative Writing Skills",
+      "questionNumber": "Q5(A)",
+      "questionText": "Read the product details mentioned on an e-commerce website for a student study desk organiser.\n[Product details listed in question paper]\nNow, analyse why this desk organiser would be a good purchase for students. Write an analytical paragraph in about 120 words, considering factors such as its sustainability, organisational efficiency, optimal use of space, functionality, and student appeal.",
+      "maxMarks": 5,
+      "suggestedMarks": 0,
+      "wordCount": 90,
+      "studentHandwrittenAnswer": "The presented lear graph illustrates the data about the number of gyms and the number of members in my city over the past decade. People are nowadays very concerned about their health and this is the reason of many people going to gyms. The highest number of gyms were opened up in the year 2018. This year marks the upward trend regarding gymming. The same number of people joined the gyms in that particular year. It is followed by the year 2016 when around 4000 people joine gyms were opened and around 3000 pe members joined. And then comes the third highest year 2022 & where around the same number of gyms were opened and the members joined. The given data shows that opening of gyms, followed an upward trend from year 2010 to 2016 and then took a jump in 2018 which has followed by a fall in 2020 due to the covid pandemic. People are again getting cautious about their health and doing more physical activities in gyms which leads to the opening of more gyms and jouring of more members in 2020",
+      "expectedPoints": [
+        "Introduction: Briefly state the purpose of the paragraph (analysing the desk organiser's suitability for students).",
+        "Sustainability: Mention eco-friendly bamboo wood, non-toxic finish, 5-year durability.",
+        "Organisational Efficiency & Functionality: Multi-compartment storage, dedicated slots (books, stationery, digital devices), adjustable shelves.",
+        "Optimal Use of Space: Compact yet spacious design, anti-slip base.",
+        "Student Appeal: Helps keep desk tidy, promotes focus, durable, aesthetically pleasing (natural wood/light oak).",
+        "Conclusion: Summarise its benefits as a practical and responsible choice.",
+        "Coherence and cohesion, appropriate vocabulary, accurate grammar, spelling, and punctuation."
+      ],
+      "pointsWritten": [
+        "Analysis of a line graph about the number of gyms and members over a decade.",
+        "Discussion of trends: upward trend, jump in 2018, fall in 2020 due to COVID-19.",
+        "Observation about people's health concerns and increased physical activity."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The entire paragraph is irrelevant to the prompt about a student study desk organiser. It is an analysis of a line graph, which is a different type of writing task."
+      ],
+      "missingPoints": [
+        "All expected points related to the desk organiser's sustainability, efficiency, space use, functionality, and student appeal."
+      ],
+      "reasonForMarks": "No marks awarded. The student has written an analytical paragraph, but its content is completely unrelated to the given prompt. It appears to be an answer to a different question (data interpretation/analysis).",
+      "feedback": "The analytical paragraph written is completely off-topic. You must read the prompt carefully and write about the student study desk organiser, analysing its features as requested."
+    },
+    {
+      "section": "Section C: Literature Textbook",
+      "questionNumber": "Q6(B)",
+      "questionText": "Read the given extracts A and B and answer ANY ONE of the two.\nB. Sweat broke out over her whole body. Would her stammering tongue again disgrace her? For the sake of this kind woman, however she decided to make an effort. She had such a soothing voice; she would not laugh at her.\n“Bh-Bh-Bho-Bho,\" she began to stammer.\n“Well done, well done,” the teacher encouraged her. “Come on, now— the full name?\n\"Bh-Bh-Bho-Bholi.\" At last she was able to see it and felt relieved as if it was a great achievement.\n\"Well done.” The teacher patted her affectionately and said, “Put the fear out of your heart and you will be able to speak like everyone else.”\nBholi looked up as if to ask, “Really?”\n(Bholi)",
+      "maxMarks": 5,
+      "suggestedMarks": 0,
+      "wordCount": 105,
+      "studentHandwrittenAnswer": "Ans 6- (B)\n(i) From the above context, one inference that can be stated about Anne is that she loved her grandmother and shared a deep bond with her. Thus Anne was a loving granddaughter.\n(ii) (C) Montessori Nursery School\n(iii) Mrs. Kuperus was the headmistress of the Montessori Nursery school. She was Anne's class teacher in her sixth form. Anne shared a deep bond with Mrs. Kuperus. Their tears at the time of departure is a testament to this statement.\n(iv) At the end of the year we were both in tears as we said a melancholic farewell.",
+      "expectedPoints": [
+        "Q6(B)(i) Complete the sentence suitably. (1 mark)\nExpected: Bholi shows some physical symptoms like sweat breaking out over her body and stammering. This shows she is **nervous/anxious/scared/apprehensive**.",
+        "Q6(B)(ii) Choose the correct option to complete the sentence. (1 mark)\nExpected: “Would her stammering tongue again disgrace her?” The author has used this question as a narrative technique, with the aim of **C. giving readers a peek into Bholi's thoughts**.",
+        "Q6(B)(iii) The teacher's statement, “Put the fear out of your heart and you will be able to speak like everyone else.” suggests that Bholi's primary obstacle is psychological rather than physical. Elaborate. (2 marks)\nExpected: The statement implies that Bholi's stammering is rooted in fear and lack of confidence, not a physical inability. The teacher believes that by overcoming her psychological barrier (fear), she can speak normally, highlighting the power of self-belief and encouragement.",
+        "Q6(B)(iv) Fill in the blank with the correct word from the bracket. (1 mark)\nExpected: Bholi's gesture of looking up 'as if to ask, Really?' reveals a mix of **hope and hesitation**."
+      ],
+      "pointsWritten": [
+        "Q6(B)(i): From the above context, one inference that can be stated about Anne is that she loved her grandmother and shared a deep bond with her. Thus Anne was a loving granddaughter.",
+        "Q6(B)(ii): (C) Montessori Nursery School",
+        "Q6(B)(iii): Mrs. Kuperus was the headmistress of the Montessori Nursery school. She was Anne's class teacher in her sixth form. Anne shared a deep bond with Mrs. Kuperus. Their tears at the time of departure is a testament to this statement.",
+        "Q6(B)(iv): At the end of the year we were both in tears as we said a melancholic farewell."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "All sub-parts are answered with content from 'Anne Frank' instead of 'Bholi', which is the extract provided in the question paper. Therefore, all answers are irrelevant to the given extract."
+      ],
+      "missingPoints": [
+        "All expected points related to the 'Bholi' extract."
+      ],
+      "reasonForMarks": "No marks awarded. The student chose extract B but provided answers related to 'Anne Frank' for all sub-parts, indicating a complete misunderstanding of the extract provided in the question paper.",
+      "feedback": "You have chosen extract B (Bholi) but answered questions based on 'Anne Frank'. Please ensure you read the provided extract carefully and answer questions relevant to it. This is a critical error."
+    },
+    {
+      "section": "Section C: Literature Textbook",
+      "questionNumber": "Q7(B)",
+      "questionText": "Read the given extracts A and B and answer ANY ONE of the two.\nB. Listen. The glass is breaking.\nThe trees are stumbling forward\ninto the night. Winds rush to meet them.\nThe moon is broken like a mirror,\nits pieces flash now in the crown of the tallest oak.\n(The Trees)",
+      "maxMarks": 5,
+      "suggestedMarks": 0,
+      "wordCount": 204,
+      "studentHandwrittenAnswer": "Ans 7.- (B)\n(i) (B) sympathetic, understanding the depth of the boy's loss\n(ii) 'Ball' is used as a metaphor in the above extract. Ball, here, symbolises the child's innocence and his childhood memories which he had lost and is now gaining maturity while sensing his responsibilities.\n(iii) 'All his young days into the harbour' refers to the boy's memories. The harbour reminds the boy of his young days when he used to play with his ball which was now lost into the harbour. The harbour is triggering the memories of his young days and the ball.\n(iv) The boy's journey from 'shaking grief' to 'he is learning' represents his journey from his young innocent days towards his maturity along with his responsibilities. The boy first, feels despondent and ultimate grief on losing the ball which leaves him stationery and rigid. Soon, he realizes his responsibility of losing things in this materialistic world. He is learning that money cannot buy back his memories but could only buy materialistic things.",
+      "expectedPoints": [
+        "Q7(B)(i) Complete the sentence suitably. (1 mark)\nExpected: The word 'listen' at the opening of the extract creates a sense of **urgency/immediacy/dramatic warning**, pulling the reader directly into the dramatic manner of nature's revolt.",
+        "Q7(B)(ii) Choose the correct option to complete the sentence. (1 mark)\nExpected: The phrase 'stumbling forward' suggests that the trees' movement is **C. unsteady and uncertain**.",
+        "Q7(B)(iii) Fill in the blank with ONE suitable word. (1 mark)\nExpected: The repeated imagery of 'breaking' in the extract suggests that it is not destruction but a/an **essential/necessary/inevitable** part of any meaningful change or liberation.",
+        "Q7(B)(iv) How does the sequence of sensory experiences in the extract enhance meaning and impact readers? (2 marks)\nExpected: The extract uses auditory (glass breaking, winds rush), visual (stumbling trees, broken moon, flashing pieces), and kinesthetic (stumbling, winds rush) imagery. This sequence immerses the reader in the violent, dynamic process of nature's liberation, making the 'revolt' feel immediate and powerful. It evokes a sense of disruption and the forceful breaking of old constraints, enhancing the theme of freedom."
+      ],
+      "pointsWritten": [
+        "Q7(B)(i): (B) sympathetic, understanding the depth of the boy's loss",
+        "Q7(B)(ii): 'Ball' is used as a metaphor in the above extract. Ball, here, symbolises the child's innocence and his childhood memories which he had lost and is now gaining maturity while sensing his responsibilities.",
+        "Q7(B)(iii): 'All his young days into the harbour' refers to the boy's memories. The harbour reminds the boy of his young days when he used to play with his ball which was now lost into the harbour. The harbour is triggering the memories of his young days and the ball.",
+        "Q7(B)(iv): The boy's journey from 'shaking grief' to 'he is learning' represents his journey from his young innocent days towards his maturity along with his responsibilities. The boy first, feels despondent and ultimate grief on losing the ball which leaves him stationery and rigid. Soon, he realizes his responsibility of losing things in this materialistic world. He is learning that money cannot buy back his memories but could only buy materialistic things."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "All sub-parts are answered with content from 'The Ball Poem' instead of 'The Trees', which is the extract provided in the question paper. Therefore, all answers are irrelevant to the given extract."
+      ],
+      "missingPoints": [
+        "All expected points related to 'The Trees' extract."
+      ],
+      "reasonForMarks": "No marks awarded. The student chose extract B but provided answers related to 'The Ball Poem' for all sub-parts, indicating a complete misunderstanding of the extract provided in the question paper.",
+      "feedback": "You have chosen extract B ('The Trees') but answered questions based on 'The Ball Poem'. Please ensure you read the provided extract carefully and answer questions relevant to it. This is a critical error."
+    },
+    {
+      "section": "Section C: Literature Textbook",
+      "questionNumber": "Q8(I)",
+      "questionText": "How does the poem use the 'cat metaphor' to characterise the fog's nature? (Fog)",
+      "maxMarks": 3,
+      "suggestedMarks": 0,
+      "wordCount": 70,
+      "studentHandwrittenAnswer": "'Dust of snow' is a beautiful poem written by 'Robert Frost' illustrating the beauty of nature. Initially in the poem, the poet was feeling melancholic and highly despondent. He was wasting his time in grief. The images of crow, hemlock tree and snow has been used by the poet for positive effect. Though these images are seen as harbingers of doom and bad omen, the poet uses them as a catalyst for positive change. The falling of snow from a hemlock tree that too by action of a crow, makes the poet happy for the rest of the day. This shows that whatever the event may be, our response to it matters.",
+      "expectedPoints": [
+        "The cat metaphor characterises the fog as silent, mysterious, and stealthy.",
+        "Like a cat, the fog arrives 'on little cat feet,' implying its quiet and unannounced approach.",
+        "It 'sits looking over harbour and city,' suggesting a watchful, observant, and temporary presence, much like a cat that observes its surroundings before moving on.",
+        "The fog's transient nature is also captured, as it 'moves on' just like a cat."
+      ],
+      "pointsWritten": [
+        "Description of 'Dust of Snow' poem by Robert Frost.",
+        "Poet's initial melancholic state and subsequent positive change.",
+        "Symbolism of crow, hemlock tree, and snow as catalysts for positive effect."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The answer is about 'Dust of Snow' and not 'Fog'. Therefore, it is completely irrelevant to the question."
+      ],
+      "missingPoints": [
+        "All expected points related to the 'cat metaphor' in 'Fog'."
+      ],
+      "reasonForMarks": "No marks awarded. The student answered a question about 'Dust of Snow' instead of 'Fog'.",
+      "feedback": "You have answered a question about 'Dust of Snow' instead of 'Fog'. Please ensure you are answering the correct question from the specified poem."
+    },
+    {
+      "section": "Section C: Literature Textbook",
+      "questionNumber": "Q8(III)",
+      "questionText": "The writer uses humour to simultaneously entertain readers and critique societal attitudes toward animals. Elaborate. (Mijbil the Otter)",
+      "maxMarks": 3,
+      "suggestedMarks": 0,
+      "wordCount": 103,
+      "studentHandwrittenAnswer": "Though Custard in the poem by 'Ogden Nash' was initially thought to be a coward dragon, but to the contrary custard had all the traits of a dragon that makes it look scary and fearsome. Custard has spikes on his back and scales underneath. He could bring out fire from his mouth. He has a huge dragon with sharp sharp teeth with which he ate the pirate. His sharp spikes, huge body, fire from the mouth, sharp claws which were compared to daggers and the smoke emitting out of his nose, all make him a fearsome and scary dragon.",
+      "expectedPoints": [
+        "The writer uses humour through vivid descriptions of Mijbil's antics (e.g., playing with marbles, inventing games, escaping the box).",
+        "The humorous situations (like the air hostess's reaction, the 'otter-fixated' Londoners) entertain the reader.",
+        "Simultaneously, the narrative critiques societal attitudes by highlighting the lack of understanding or fear towards unusual animals, contrasting it with the narrator's deep affection and Mijbil's intelligent, playful nature.",
+        "The humour makes the critique more palatable and memorable, showing how human prejudices often misjudge animals."
+      ],
+      "pointsWritten": [
+        "Description of Custard the dragon from 'The Tale of Custard the Dragon'.",
+        "Custard's physical traits (spikes, scales, fire, teeth, claws, smoke) that make him look scary and fearsome."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The answer is about 'The Tale of Custard the Dragon' and not 'Mijbil the Otter'. Therefore, it is completely irrelevant to the question."
+      ],
+      "missingPoints": [
+        "All expected points related to humour and critique in 'Mijbil the Otter'."
+      ],
+      "reasonForMarks": "No marks awarded. The student answered a question about 'The Tale of Custard the Dragon' instead of 'Mijbil the Otter'.",
+      "feedback": "You have answered a question about 'The Tale of Custard the Dragon' instead of 'Mijbil the Otter'. Please ensure you are answering the correct question from the specified story."
+    },
+    {
+      "section": "Section C: Literature Textbook",
+      "questionNumber": "Q8(IV)",
+      "questionText": "How does the hailstorm function as more than just a weather event in the story? (A Letter to God)",
+      "maxMarks": 3,
+      "suggestedMarks": 0,
+      "wordCount": 97,
+      "studentHandwrittenAnswer": "The poem \"For Anne Gregory\" is a poem by 'William Butler Yeats' signifying that everyone except God love people for only the outer appearance but not their inner beauty. The speaker mentions God in the poem to give it a Spiritual dimension. The speaker says that he met a man who said that only divine love, that is, the type of love shown by God is the only form of love that is free from the glamour and outer beauty. God love people for their inner beauty and not like people who are tempted towards the outer glamour, show and shine.",
+      "expectedPoints": [
+        "The hailstorm functions as a catalyst for Lencho's unwavering faith in God.",
+        "It represents a test of faith and resilience, destroying his livelihood and pushing him to seek divine help.",
+        "It also highlights the harsh realities of nature and the vulnerability of human beings.",
+        "Symbolically, it sets the stage for the central conflict and theme of faith versus human charity, leading to the ironic conclusion about the post office employees."
+      ],
+      "pointsWritten": [
+        "Description of the poem 'For Anne Gregory' by William Butler Yeats.",
+        "Theme of outer appearance vs. inner beauty.",
+        "Concept of divine love and its distinction from superficial human love."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The answer is about 'For Anne Gregory' and not 'A Letter to God'. Therefore, it is completely irrelevant to the question."
+      ],
+      "missingPoints": [
+        "All expected points related to the function of the hailstorm in 'A Letter to God'."
+      ],
+      "reasonForMarks": "No marks awarded. The student answered a question about 'For Anne Gregory' instead of 'A Letter to God'.",
+      "feedback": "You have answered a question about 'For Anne Gregory' instead of 'A Letter to God'. Please ensure you are answering the correct question from the specified story."
+    },
+    {
+      "section": "Section C: Literature Textbook",
+      "questionNumber": "Q8(V)",
+      "questionText": "Why has the writer included the legends about tea's origin-the Chinese emperor's story and Bodhidharma's tale in the narrative? (Glimpses of India- Tea from Assam)",
+      "maxMarks": 3,
+      "suggestedMarks": 0,
+      "wordCount": 107,
+      "studentHandwrittenAnswer": "Gautama Buddha's story stands true for each and every person on this earth regardless of their social and political status. The people in positions and power think themselves as the rulers of the world. But they forget that whoever has taken birth on this earth has to die one day. Humans are mortal. All their power, wealth will be left behind once they die. Buddha believes that only good deeds of a person remains with him always. According to Buddha, we should not be self-centered in our life because this is the truth of life that no one can escape the cycle of life. Wise people are those who do not grieve.",
+      "expectedPoints": [
+        "The legends add a historical and cultural dimension to the narrative, making the topic of tea more engaging and rich.",
+        "They provide context and illustrate the ancient origins and significance of tea, showing how it has been revered across different cultures.",
+        "The inclusion of these tales adds an element of mystery and folklore, enhancing the reader's interest in the subject.",
+        "It also serves to highlight the deep-rooted cultural importance of tea beyond just a beverage."
+      ],
+      "pointsWritten": [
+        "Description of Gautama Buddha's story and teachings.",
+        "Themes of mortality, impermanence of power and wealth.",
+        "Importance of good deeds and not grieving."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The answer is about Gautama Buddha's teachings on mortality and not about the legends of tea's origin. Therefore, it is completely irrelevant to the question."
+      ],
+      "missingPoints": [
+        "All expected points related to the legends of tea's origin in 'Glimpses of India - Tea from Assam'."
+      ],
+      "reasonForMarks": "No marks awarded. The student answered a question about Gautama Buddha's teachings instead of the legends of tea's origin.",
+      "feedback": "You have answered a question about Gautama Buddha's teachings instead of the legends of tea's origin. Please ensure you are answering the correct question from the specified chapter."
+    },
+    {
+      "section": "Section C: Literature Textbook",
+      "questionNumber": "Q9(I)",
+      "questionText": "Compare Hari's initial approach to Anil with his honest smile at the story's end. What does this change reveal? (The Thief's Story)",
+      "maxMarks": 3,
+      "suggestedMarks": 0,
+      "wordCount": 108,
+      "studentHandwrittenAnswer": "It is rightly said that 'scientists contribute to make the world a better place to live'. But Griffin, on the contrary, was an antithesis to this statement. Griffin discovered a rare drug that could make people invisible. He took that drug to become invisible. Griffin was a brilliant scientist but he was not a good person. He did not use his invention to help people, but to satisfy his own ego and do satanic deeds. He was a lawless person. His invention could be used to help his country as well as to bring fame for himself but he did not use it the right way. Patience would have been an asset for Griffin as would have common sense! Griffin was a scientist as well as a person prone to anger which proved to be a dangerous combination for him as well as the people around him.",
+      "expectedPoints": [
+        "Initial approach: Hari was a cunning thief, approaching Anil with flattery and deceit, aiming to exploit his trusting nature for personal gain.",
+        "Honest smile at the end: This signifies a genuine transformation. Anil's kindness, trust, and offer of education touched Hari's conscience, leading him to choose honesty over thievery.",
+        "The change reveals the power of human connection, trust, and education in reforming an individual. It shows Hari's moral awakening and his desire for a respectable life, moving beyond his criminal past."
+      ],
+      "pointsWritten": [
+        "Description of Griffin from 'Footprints Without Feet'.",
+        "Griffin's discovery of invisibility drug and its misuse.",
+        "Griffin's character as a brilliant scientist but a lawless and egoistic person."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The answer is about Griffin from 'Footprints Without Feet' and not Hari from 'The Thief's Story'. Therefore, it is completely irrelevant to the question."
+      ],
+      "missingPoints": [
+        "All expected points related to Hari's character transformation in 'The Thief's Story'."
+      ],
+      "reasonForMarks": "No marks awarded. The student answered a question about Griffin instead of Hari.",
+      "feedback": "You have answered a question about Griffin from 'Footprints Without Feet' instead of Hari from 'The Thief's Story'. Please ensure you are answering the correct question from the specified story."
+    },
+    {
+      "section": "Section C: Literature Textbook",
+      "questionNumber": "Q9(II)",
+      "questionText": "Analyse how the writer uses irony throughout the story to convey the message that vanity and materialism lead to one's downfall. (The Necklace)",
+      "maxMarks": 3,
+      "suggestedMarks": 0,
+      "wordCount": 140,
+      "studentHandwrittenAnswer": "Bholi's teacher felt like an artist admiring her masterpiece. This statement holds true according to the story of Bholi. Bholi was like a dumb cow. She used to stammer and was ugly with pock marks on her face. Luckily, she was sent to school on the demand of the Tehsildar. At school, it was Bholi's teacher who helped her gain confidence. When Bholi was being married off to an old man, she did not say anything. But when the old man demanded dowry, she was against it and spoke against it infront of everyone. Everyone was shocked to hear Bholi speaking without stammering. Her teacher played a crucial role in transforming her. Her teacher was proud that Bholi chose to live a dignified life rather than surrendering herself to a greedy man. It was Bholi's teacher who helped her transform from a dumb cow to a confident woman, that is, from Bholi - the simpleton to 'Sulekha'.",
+      "expectedPoints": [
+        "Situational irony: Mathilde borrows a seemingly expensive necklace to appear wealthy at a ball, only to lose it and spend ten years in poverty to replace it, only to find out the original was a fake.",
+        "Dramatic irony: The reader knows (or discovers with Mathilde) that the original necklace was imitation, while Mathilde and her husband suffer immensely believing it was real.",
+        "The irony highlights that Mathilde's pursuit of a luxurious appearance (vanity) and her desire for material possessions (materialism) led directly to her downfall, stripping her of her modest comfort and forcing her into genuine hardship, which she initially only pretended to avoid."
+      ],
+      "pointsWritten": [
+        "Description of Bholi's character and transformation.",
+        "Role of Bholi's teacher in building her confidence.",
+        "Bholi's defiance against dowry and her choice for a dignified life."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The answer is about Bholi and not 'The Necklace'. Therefore, it is completely irrelevant to the question."
+      ],
+      "missingPoints": [
+        "All expected points related to irony and themes in 'The Necklace'."
+      ],
+      "reasonForMarks": "No marks awarded. The student answered a question about Bholi instead of 'The Necklace'.",
+      "feedback": "You have answered a question about Bholi instead of 'The Necklace'. Please ensure you are answering the correct question from the specified story."
+    },
+    {
+      "section": "Section C: Literature Textbook",
+      "questionNumber": "Q10(A)",
+      "questionText": "Valli in 'Madam Rides the Bus' and the young seagull in ‘His First Flight' are protagonists of the story who undergo personal transformation. Compare and contrast how the catalysts in these stories drive the change.",
+      "maxMarks": 6,
+      "suggestedMarks": 0,
+      "wordCount": 196,
+      "studentHandwrittenAnswer": "Childhood memories remind us of the days gone by. Memories help us to relive our young days. But, not everyone wants to remember their past, maybe because of the hardships they faced. Childhood of narrator in Goa. The narrator had a beautiful and a worth remembering childhood in Goa. The sound of the baker's bamboo made him wake up and rush towards them. The narrator still remembers the beautiful smell of the breads and cakes which he was fond of. The narrator shares beautiful memories of his past, about the breads of Goa. Childhood of Nelson Mandela. Nelson Mandela thought his childhood to be free but the freedom he experienced was just an illusion for the members of his race. He had spent his childhood in one of the most harshest and inhumane societies of the world. They were treated as slaves. There was racial domination of dark skinned people in their own land. Comparison. From the lives of both the narrators, we come to know that the narrator in Goa had enjoyed his childhood days and were free to do whatever he wanted whereas Nelson Mandela suffered from racial discrimination and spent his life fighting for equal rights. While the narrator of 'A Baker in Goa' has sweet memories which everyone would want to live, on the contrary, Nelson Mandela faced many hardships and challenges in his life. No one would like to remember such a harsh past in their lives.",
+      "expectedPoints": [
+        "Valli's transformation: Catalyst is her desire to ride the bus and experience the outside world. This journey exposes her to life and death (the cow), leading to a deeper understanding of reality and maturity. Her curiosity and observation drive her change.",
+        "Young Seagull's transformation: Catalyst is extreme hunger and the fear of starvation, coupled with the encouragement/coercion from his family. His instinct for survival overcomes his fear of flying, leading to self-reliance and confidence.",
+        "Comparison: Both protagonists are young and driven by a strong desire (Valli for experience, Seagull for survival). Both overcome initial fears/hesitations to achieve their goals.",
+        "Contrast: Valli's catalyst is internal curiosity and a quest for knowledge/experience, leading to a gradual understanding. The Seagull's catalyst is external (hunger, family pressure) and immediate, forcing a sudden leap of faith and physical action. Valli's journey is symbolic of growing up, while the Seagull's is about overcoming a primal fear for survival.",
+        "Well-structured answer with clear comparison and contrast, relevant textual evidence, and accurate language."
+      ],
+      "pointsWritten": [
+        "Comparison of childhood memories of the narrator in 'A Baker in Goa' and Nelson Mandela.",
+        "Narrator in Goa had a beautiful and free childhood, while Mandela faced racial discrimination and hardships.",
+        "Discussion of racial domination and slavery in Mandela's context."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The answer is a comparison of 'A Baker in Goa' and 'Nelson Mandela: Long Walk to Freedom' instead of Valli and the young seagull. Therefore, it is completely irrelevant to the question."
+      ],
+      "missingPoints": [
+        "All expected points related to the transformation of Valli and the young seagull."
+      ],
+      "reasonForMarks": "No marks awarded. The student answered a question comparing 'A Baker in Goa' and 'Nelson Mandela' instead of Valli and the young seagull.",
+      "feedback": "You have answered a question comparing 'A Baker in Goa' and 'Nelson Mandela' instead of Valli and the young seagull. Please ensure you are answering the correct question from the specified stories."
+    },
+    {
+      "section": "Section C: Literature Textbook",
+      "questionNumber": "Q11(B)",
+      "questionText": "In 'The Book that Saved the Earth', Think-Tank rules Mars with absolute authority and arrogance, yet he makes ridiculous mistakes throughout the play. Evaluate how this impacts his leadership.",
+      "maxMarks": 6,
+      "suggestedMarks": 0,
+      "wordCount": 190,
+      "studentHandwrittenAnswer": "'The Thief's story' is an amazing story which shows us the importance of trust and values. Hari Singh was a thief. He started living at Anil's house to rob him. He befriended Anil and soon gained his trust. When Anil got a payment of six hundred rupees he kept it under his mattress. At night while Anil was sleeping, Hari Singh slipped his hand under the mattress and stole the money. But he could not run for with the money. His conscience pricked him as he did not want to break Anil's trust. He felt guilty and came back home with the money which by then had been damp due to rain. He put the soggy notes back at the place from where he retrieved it. Anil, the next day, on knowing everything didn't react. Even on knowing about this incidence, he accepted Hari with open hands. This shows us the importance of values. Values can even change a bad person. Sympathy, education and good behaviour are capable of changing a criminal into a good person. Though circumstances made Hari a criminal, Anil understood his position and decided to educate him. It was Anil's trust and good behaviour which brought Hari back on the good path. Thus the statement, 'Anil successfully addressed the situation by not addressing it at all'.",
+      "expectedPoints": [
+        "Think-Tank's absolute authority and arrogance are undermined by his ridiculous mistakes, making him an ineffective and comical leader.",
+        "His mistakes (misinterpreting books as sandwiches, mistaking a nursery rhyme for a secret code, fearing a book about a cow) demonstrate his lack of intelligence, critical thinking, and practical understanding.",
+        "This impacts his leadership by making him appear foolish and incompetent to his subordinates (Noodle, Oop, Iota), who often have to subtly correct or guide him.",
+        "His fear-driven decisions (like abandoning the invasion of Earth based on nursery rhymes) show that his leadership is based on ego and ignorance, not wisdom or strategic thinking.",
+        "Ultimately, his flawed leadership leads to the failure of the Martian invasion and his eventual downfall, highlighting that true leadership requires humility, intelligence, and the ability to learn, not just absolute power.",
+        "Well-structured answer with relevant textual evidence and accurate language."
+      ],
+      "pointsWritten": [
+        "Summary of 'The Thief's Story' involving Hari Singh and Anil.",
+        "Hari's initial intention to rob Anil, gaining trust, stealing money, and subsequent guilt.",
+        "Anil's reaction of not addressing the theft and accepting Hari.",
+        "Theme of trust, values, education, and the power of good behavior in reforming a person."
+      ],
+      "correctPoints": [],
+      "partiallyCorrectPoints": [],
+      "incorrectPoints": [
+        "The answer is about 'The Thief's Story' and not 'The Book that Saved the Earth'. Therefore, it is completely irrelevant to the question."
+      ],
+      "missingPoints": [
+        "All expected points related to Think-Tank's leadership and mistakes in 'The Book that Saved the Earth'."
+      ],
+      "reasonForMarks": "No marks awarded. The student answered a question about 'The Thief's Story' instead of 'The Book that Saved the Earth'.",
+      "feedback": "You have answered a question about 'The Thief's Story' instead of 'The Book that Saved the Earth'. Please ensure you are answering the correct question from the specified play."
+    }
+  ]
+}

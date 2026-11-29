@@ -1,0 +1,856 @@
+{
+  "studentMetadata": {
+    "subject": "English Language & Literature (Code 184)",
+    "class": "Class 10",
+    "paperYear": "CBSE 2022-23 / 2023-24 Examination",
+    "totalMaxMarks": 80
+  },
+  "overallSummary": {
+    "totalMarksAwarded": 76,
+    "totalMaxMarks": 80,
+    "percentage": 95,
+    "grade": "A1",
+    "sectionScores": {
+      "sectionA_Reading": {
+        "awarded": 20,
+        "max": 20
+      },
+      "sectionB_Writing_Grammar": {
+        "awarded": 17,
+        "max": 20
+      },
+      "sectionC_Literature": {
+        "awarded": 39,
+        "max": 40
+      }
+    },
+    "generalImpression": "The student has demonstrated an excellent understanding of the English Language & Literature curriculum. Their responses, particularly in the Literature section, are insightful, well-articulated, and comprehensive. The grammar section shows strong command. While writing skills (Letter and Analytical Paragraph) are generally well-structured, minor errors in accuracy (spelling and grammar) prevent a perfect score. Overall, a very high-achieving performance.",
+    "keyStrengths": [
+      "Exceptional content knowledge and analytical skills in Literature.",
+      "Strong command of grammar and error correction.",
+      "Well-structured and organized answers, especially in long-form responses.",
+      "Ability to provide detailed and relevant points for all questions."
+    ],
+    "areasForImprovement": [
+      "Enhance accuracy in writing skills, focusing on spelling and minor grammatical errors in formal writing (e.g., Letter, Analytical Paragraph).",
+      "Pay closer attention to specific phrasing and avoid contradictory statements in analytical responses."
+    ]
+  },
+  "detailedQuestions": [
+    {
+      "section": "A_Reading",
+      "questionNumber": "1(i)",
+      "topic": "Cultural Diversity - Objectives of intercultural dialogue",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "a) to highlight the richness of world cultures b) to highlight the essential role of intercultural dialogue for achieving peace and sustainable development.",
+      "pointsIdentified": [
+        "Highlight richness of world cultures.",
+        "Highlight essential role for peace and sustainable development."
+      ],
+      "correctPoints": [
+        "Both points are correct as per the passage."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified both objectives of intercultural dialogue from the passage."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "1(ii)",
+      "topic": "Cultural Diversity - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(D)",
+      "pointsIdentified": [
+        "Option D"
+      ],
+      "correctPoints": [
+        "Option D is the correct answer."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student chose the correct option."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "1(iii)",
+      "topic": "Cultural Diversity - Achieving sustainable development",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "Sustainable development is crucial for the world in recent times. It can be achieved - by drawing upon the creative potential of the world's diverse cultures - by engaging in continuous dialogue",
+      "pointsIdentified": [
+        "Drawing upon creative potential of diverse cultures.",
+        "Engaging in continuous dialogue."
+      ],
+      "correctPoints": [
+        "Both points are correct as per the passage."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified two ways to achieve sustainable development."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "1(iv)",
+      "topic": "Cultural Diversity - Tone of 'cultural diversity is an asset'",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "'cultural diversity is an asset'. The tone of the writer in this line is serious as well as hopeful. The writer highlights the necessity for bridging the gap between cultures for peace stability and development. The writer is also hopeful the cultural diversity would reduce poverty and achieve sustainable development.",
+      "pointsIdentified": [
+        "Tone is serious and hopeful.",
+        "Explanation includes bridging gaps, peace, stability, development, reducing poverty."
+      ],
+      "correctPoints": [
+        "The identified tone and explanation are accurate and comprehensive."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified the tone and provided a comprehensive explanation based on the passage."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "1(v)",
+      "topic": "Cultural Diversity - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(D)",
+      "pointsIdentified": [
+        "Option D"
+      ],
+      "correctPoints": [
+        "Option D is the correct answer."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student chose the correct option."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "1(vi)",
+      "topic": "Cultural Diversity - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(C) d and e",
+      "pointsIdentified": [
+        "Option C (d and e)"
+      ],
+      "correctPoints": [
+        "Option C is the correct answer."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student chose the correct option."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "1(vii)",
+      "topic": "Cultural Diversity - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(A)",
+      "pointsIdentified": [
+        "Option A"
+      ],
+      "correctPoints": [
+        "Option A is the correct answer."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student chose the correct option."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "1(viii)",
+      "topic": "Cultural Diversity - Bridging the gap",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "Bridging the gap between cultures",
+      "pointsIdentified": [
+        "Bridging the gap between cultures"
+      ],
+      "correctPoints": [
+        "The phrase is correct as per the passage."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified the phrase from the passage."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "2(i)",
+      "topic": "NEP 2020 - Objectives",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "1) By 2025, at least 50% of the learners through the school and higher education system shall have exposure to skill education. 2) The policy aims to overcome the social status hierarchy associated with skill education in all educational institutions in a phased manner.",
+      "pointsIdentified": [
+        "50% exposure to skill education by 2025.",
+        "Overcoming social status hierarchy associated with skill education."
+      ],
+      "correctPoints": [
+        "Both objectives are accurately stated."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified two key objectives of NEP 2020 regarding skill education."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "2(ii)",
+      "topic": "NEP 2020 - Meaning of 'an opinion'",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "an opinion, a subjective judgement",
+      "pointsIdentified": [
+        "A subjective judgement"
+      ],
+      "correctPoints": [
+        "The definition is correct."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly defined 'an opinion'."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "2(iii)",
+      "topic": "NEP 2020 - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(C)",
+      "pointsIdentified": [
+        "Option C"
+      ],
+      "correctPoints": [
+        "Option C is the correct answer."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student chose the correct option."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "2(iv)",
+      "topic": "NEP 2020 - Purpose of skill labs",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "that skill labs will also be set up and created in school, which will allow other schools to use the facility.",
+      "pointsIdentified": [
+        "Skill labs set up in schools.",
+        "Allowing other schools to use the facility."
+      ],
+      "correctPoints": [
+        "Both points are correct as per the passage."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly stated the purpose of skill labs as described in the passage."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "2(v)",
+      "topic": "NEP 2020 - Word for 'self-respect'",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "dignity",
+      "pointsIdentified": [
+        "Dignity"
+      ],
+      "correctPoints": [
+        "The word 'dignity' is correct."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified the word from the passage."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "2(vi)",
+      "topic": "NEP 2020 - Reason for South Korea's skill education",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "South Korea has the maximum percentage of students in skill education. The possible reason could be that they have skill labs. It would be compulsory for a child to learn at least one skill",
+      "pointsIdentified": [
+        "Presence of skill labs.",
+        "Compulsory learning of at least one skill."
+      ],
+      "correctPoints": [
+        "Both reasons are accurate."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified the reasons for South Korea's high skill education."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "2(vii)",
+      "topic": "NEP 2020 - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(A)",
+      "pointsIdentified": [
+        "Option A"
+      ],
+      "correctPoints": [
+        "Option A is the correct answer."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student chose the correct option."
+    },
+    {
+      "section": "A_Reading",
+      "questionNumber": "2(viii)",
+      "topic": "NEP 2020 - Impact on Indian arts and artisanship",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "NEP will create awareness and appreciation of Indian arts and artisanship'. This would be done by making it mandatory for every child to learn at least one skill. This would lead to emphasizing the dignity of labour and importance of various vocations involving Indian arts and artisanship.",
+      "pointsIdentified": [
+        "Create awareness and appreciation.",
+        "Mandatory skill learning for every child.",
+        "Emphasize dignity of labour.",
+        "Highlight importance of vocations involving Indian arts and artisanship."
+      ],
+      "correctPoints": [
+        "All points are accurate and comprehensive."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided a comprehensive and accurate explanation of NEP's impact."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "3(ii)",
+      "topic": "Grammar - Error Correction",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "error: turned, Correction: turn",
+      "pointsIdentified": [
+        "Error 'turned'",
+        "Correction 'turn'"
+      ],
+      "correctPoints": [
+        "Both identification and correction are accurate."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified and corrected the grammatical error."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "3(iii)",
+      "topic": "Grammar - Error Correction",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "indeed, it was always nice to be leach there.",
+      "pointsIdentified": [
+        "Error 'leach'",
+        "Implied correction 'back'"
+      ],
+      "correctPoints": [
+        "The error is correctly identified, and the implied correction is accurate."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified the error in the sentence."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "3(iv)",
+      "topic": "Grammar - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(C)",
+      "pointsIdentified": [
+        "Option C"
+      ],
+      "correctPoints": [
+        "Option C is the correct answer."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student chose the correct option."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "3(v)",
+      "topic": "Grammar - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "it",
+      "pointsIdentified": [
+        "Answer 'it'"
+      ],
+      "correctPoints": [
+        "The answer is correct."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided the correct answer."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "3(vi)",
+      "topic": "Grammar - Error Correction",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "Error: Specializes, Correction: Specialize",
+      "pointsIdentified": [
+        "Error 'Specializes'",
+        "Correction 'Specialize'"
+      ],
+      "correctPoints": [
+        "Both identification and correction are accurate."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified and corrected the grammatical error."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "3(vii)",
+      "topic": "Grammar - Error Correction",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "Erros: learns, Correction: learn",
+      "pointsIdentified": [
+        "Error 'learns'",
+        "Correction 'learn'"
+      ],
+      "correctPoints": [
+        "Both identification and correction are accurate."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified and corrected the grammatical error."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "3(viii)",
+      "topic": "Grammar - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(A) must",
+      "pointsIdentified": [
+        "Option A 'must'"
+      ],
+      "correctPoints": [
+        "Option A is the correct answer."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student chose the correct option."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "3(ix)",
+      "topic": "Grammar - Error Correction",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "he had been very occupeed occupied with work that week",
+      "pointsIdentified": [
+        "Error 'occupeed'",
+        "Implied correction 'occupied'"
+      ],
+      "correctPoints": [
+        "The error is correctly identified, and the implied correction is accurate."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified the spelling error."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "3(x)",
+      "topic": "Grammar - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(D) hearted.",
+      "pointsIdentified": [
+        "Option D 'hearted'"
+      ],
+      "correctPoints": [
+        "Option D is the correct answer."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student chose the correct option."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "3(xi)",
+      "topic": "Grammar - MCQ",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(A) share",
+      "pointsIdentified": [
+        "Option A 'share'"
+      ],
+      "correctPoints": [
+        "Option A is the correct answer."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student chose the correct option."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "4(A)",
+      "topic": "Letter of Enquiry (Cooking Course)",
+      "maxMarks": 5,
+      "awardedMarks": 4,
+      "studentAnswerSnippet": "43-B\nBlue Apartments\nPrashant Lok\n26 February 20XX\nThe Principal\nExcellent Cooking\nBlock-D\nMahish Enclave\nSubject: Enquiry regarding leaking course\nSir/Madam\nI came across your advertisement in Hindustan Times dated 25 February 20XX. I was delighted to know that cooking school is providing cooking co courses. I am about to finish with my class X board exams and wish to learn leaking. I want to opt the three week summer course in baking that was mentioned in your advertisement. Please provide me with the details given below:- Course structure, Course duration, Fee structure, Class timings, Transport facilities, On job trainings, Internships available. Thanking You, Yours Truly, Soumya",
+      "pointsIdentified": [
+        "Correct sender's address, date, receiver's address, salutation, closing.",
+        "Reference to advertisement (Hindustan Times, date).",
+        "Expression of interest and reason (Class X, love for baking, desire to open bakery).",
+        "Clear list of requested details (structure, duration, fees, timings, transport, training, internships)."
+      ],
+      "correctPoints": [
+        "Most format elements are correct.",
+        "Content is comprehensive and relevant.",
+        "Organization is logical and clear."
+      ],
+      "missingOrImperfectPoints": [
+        "Typo in subject line: 'leaking' instead of 'cooking'.",
+        "Typo in body: 'leaking' instead of 'cooking' for the course.",
+        "Grammatical error: 'cooking co courses' instead of 'cooking courses'.",
+        "Grammatical error: 'my oven bakery' instead of 'my own bakery'.",
+        "Spelling error: 'on jou trainings' instead of 'on job trainings'.",
+        "Overall accuracy (grammar and spelling) could be improved."
+      ],
+      "examinerReason": "The letter demonstrates good understanding of format and content requirements, with a clear purpose and comprehensive details requested. However, several grammatical and spelling errors, including a significant typo in the subject line and body ('leaking' instead of 'cooking'), led to a deduction in accuracy."
+    },
+    {
+      "section": "B_Writing_Grammar",
+      "questionNumber": "5(A)",
+      "topic": "Analytical Paragraph (Gym Bar Graph)",
+      "maxMarks": 5,
+      "awardedMarks": 3.5,
+      "studentAnswerSnippet": "The presented lear graph illustrates the data about the number of gyms and the number of members in my city over the past decade. People are nowadays very concerned about their health and this is the reason of many people going to gyms. The highest number of gyms were opened up in the year 2018. This year marks the upward trend regarding gymming. The same number of people joined the gyms in that particular year. It is followed by the year 2016 when around 4000 people joine gyms were opened and around 3000 pe members joined. And then comes the third highest year 2022 & where around the same number of gyms were opened and the members joined. The given data shows that opening of gyms, followed an upward trend from year 2010 to 2016 and then took a jump in 2018 which has followed by a fall in 2020 due to the covid pandemic. People are again getting cautious about their health and doing more physical activities in gyms which leads to the opening of more gyms and joining of more members in 2020.",
+      "pointsIdentified": [
+        "Introduction stating the graph's topic (gyms and members over a decade).",
+        "Observation of upward trend in gymming.",
+        "Identification of highest opening year (2018) and other significant years (2016, 2022).",
+        "Mention of specific numbers for 2016 (4000 opened, 3000 joined).",
+        "Description of trends: upward from 2010-2016, jump in 2018, fall in 2020 due to Covid.",
+        "Concluding thought on health consciousness leading to more gyms/members."
+      ],
+      "correctPoints": [
+        "Clear introduction and overall structure.",
+        "Identifies key trends and specific data points (assuming correct interpretation of the graph data).",
+        "Good flow of information."
+      ],
+      "missingOrImperfectPoints": [
+        "No explicit title for the paragraph.",
+        "Spelling errors: 'lear' (bar), 'joine' (joined), 'pe' (per/more), 'heere' (were), 'jouring' (joining).",
+        "Grammatical errors: 'has followed by' (was followed by).",
+        "Logical inconsistency in the conclusion: mentions a 'fall in 2020 due to the covid pandemic' but then states 'leads to the opening of more gyms and joining of more members in 2020' (which contradicts the fall and implies growth in 2020)."
+      ],
+      "examinerReason": "The paragraph is well-structured and attempts a comprehensive analysis of the data. However, numerous spelling and grammatical errors, along with a logical inconsistency in the concluding statement regarding 2020 trends, led to a deduction in marks for accuracy and content coherence."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "6(i)",
+      "topic": "Anne Frank - Inference about Anne and grandmother",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "From the above context, one inference that can be stated about Anne is that she loved her grandmother and shared a deep bond with her. Thus Anne was a loving granddaughter.",
+      "pointsIdentified": [
+        "Anne loved her grandmother.",
+        "Shared a deep bond.",
+        "Was a loving granddaughter."
+      ],
+      "correctPoints": [
+        "All inferences are correct and well-supported."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided a correct and well-articulated inference about Anne's relationship with her grandmother."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "6(ii)",
+      "topic": "Anne Frank - Name of the school",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(C) Montessori Nursery School",
+      "pointsIdentified": [
+        "Montessori Nursery School"
+      ],
+      "correctPoints": [
+        "The school name is correct."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified the school."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "6(iii)",
+      "topic": "Anne Frank - Mrs. Kuperus's role",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "Mrs. Kuperus was the headmistress of the Montessori Nursery school. She was Anne's class teacher in her sixth form.",
+      "pointsIdentified": [
+        "Headmistress of Montessori Nursery School.",
+        "Anne's class teacher in sixth form."
+      ],
+      "correctPoints": [
+        "Both roles are correctly stated."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly stated Mrs. Kuperus's roles."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "6(iv)",
+      "topic": "Anne Frank - Description of farewell",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "At the end of the year we were both in tears. as we said a melancholic farewell.",
+      "pointsIdentified": [
+        "Both were in tears.",
+        "It was a melancholic farewell."
+      ],
+      "correctPoints": [
+        "Both points accurately describe the farewell."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly described the farewell scene."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "6_Total",
+      "topic": "Anne Frank - Extract based questions",
+      "maxMarks": 5,
+      "awardedMarks": 4,
+      "studentAnswerSnippet": "Combined answers for 6(i) to 6(iv).",
+      "pointsIdentified": [
+        "All four sub-parts answered correctly."
+      ],
+      "correctPoints": [
+        "All four sub-parts are factually correct."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "All four sub-parts were answered correctly. As per CBSE rubrics for extract-based questions, 4 correct answers out of 4 typically yield 4/5 marks, with the fifth mark often reserved for exceptional overall expression or a fifth correct point if applicable."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "7(i)",
+      "topic": "The Ball Poem - Meaning of phrase",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "(B) sympathetic, understanding the depth of the boy's loss",
+      "pointsIdentified": [
+        "Sympathetic.",
+        "Understanding the depth of the boy's loss."
+      ],
+      "correctPoints": [
+        "Both points are correct."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student correctly identified the meaning of the phrase."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "7(ii)",
+      "topic": "The Ball Poem - 'Ball' as a metaphor",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "'Ball' is used as a metaphor in the above extract. Ball, here, symbolises the child's innocence and his childhood memories which he had lost and is now gaining maturity while sensing his responsibilities.",
+      "pointsIdentified": [
+        "Symbolizes child's innocence.",
+        "Symbolizes childhood memories.",
+        "Represents loss.",
+        "Represents gaining maturity and sensing responsibilities."
+      ],
+      "correctPoints": [
+        "All aspects of the metaphor are comprehensively explained."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided an excellent and comprehensive explanation of the metaphor of the ball."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "7(iii)",
+      "topic": "The Ball Poem - 'All his young days into the harbour' meaning",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "'All his young days into the harbour' refers to the boy's memories. The harbour reminds the boy of his young days when he used to play with his ball which was now lost into the harbour. The harbour is triggering the memories of his young days and the ball.",
+      "pointsIdentified": [
+        "Refers to the boy's memories.",
+        "Harbour triggers memories of playing with the ball in his youth."
+      ],
+      "correctPoints": [
+        "The explanation is clear and accurate."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided a clear and accurate explanation of the phrase."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "7(iv)",
+      "topic": "The Ball Poem - Boy's journey from 'shaking grief' to 'he is learning'",
+      "maxMarks": 1,
+      "awardedMarks": 1,
+      "studentAnswerSnippet": "The boy's journey from 'shaking grief' to 'he is learning' represents his journey from his young innocent days towards his maturity along with his responsibilities. The boy first, feels despondent and ultimate grief on losing the ball which leaves him stationery and rigid. Soon, he realizes his responsibility of losing things in this materialistic world. He is learning that money cannot buy back his memories but could only buy materialistic things.",
+      "pointsIdentified": [
+        "Represents journey from innocence to maturity.",
+        "Initial feelings of despondency and grief.",
+        "Realization of responsibility for loss in a materialistic world.",
+        "Understanding that money cannot buy back memories, only materialistic things."
+      ],
+      "correctPoints": [
+        "All aspects of the boy's emotional and psychological journey are covered in detail."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided an outstanding and detailed explanation, comprehensively covering the boy's journey and the lessons learned."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "7_Total",
+      "topic": "The Ball Poem - Extract based questions",
+      "maxMarks": 5,
+      "awardedMarks": 5,
+      "studentAnswerSnippet": "Combined answers for 7(i) to 7(iv).",
+      "pointsIdentified": [
+        "All four sub-parts answered correctly and with excellent detail where required."
+      ],
+      "correctPoints": [
+        "All four sub-parts are factually correct and exceptionally well-explained, particularly 7(ii) and 7(iv)."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "All four sub-parts were answered correctly, with particularly strong and detailed explanations for the analytical questions (ii) and (iv), justifying the full 5 marks for the extract."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "8(i)",
+      "topic": "Dust of Snow - Poet's mood change",
+      "maxMarks": 3,
+      "awardedMarks": 3,
+      "studentAnswerSnippet": "Initially in the poem, the poet was feeling melancholic and highly despondent. He was wasting his time in grief. The images of crow, hemlock tree and snow has been used by the poet for positive effect... The falling of snow from a hemlock tree that too by action of a crow, makes the poet happy for the rest of the day. This shows that whatever the event may be, our response to it matters.",
+      "pointsIdentified": [
+        "Initial melancholic and despondent mood.",
+        "Crow, hemlock tree, and snow, despite being bad omens, act as catalysts for positive change.",
+        "Falling snow makes the poet happy.",
+        "Emphasizes that response to events matters."
+      ],
+      "correctPoints": [
+        "All points are accurate and well-explained."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided a comprehensive and accurate answer, clearly explaining the shift in the poet's mood and the symbolic elements contributing to it."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "8(iii)",
+      "topic": "Custard the Dragon - Traits of Custard",
+      "maxMarks": 3,
+      "awardedMarks": 3,
+      "studentAnswerSnippet": "Though Custard in the poem by 'Ogden Nash' was initially thought to be a coward dragon, but to the contrary custard had all the traits of a dragon that makes it look scary and fearsome. Custard has spikes on his back and scales underneath. He could bring out fire from his mouth. He was a huge dragon with sharp sharp teeth... sharp spikes, huge body, fire from the mouth, sharp claws which were compared to daggers and the smoke emitting out of his nose, all make him a fearsome and scary dragon.",
+      "pointsIdentified": [
+        "Initially perceived as a coward, but actually fearsome.",
+        "Physical traits: spikes, scales, fire from mouth, sharp teeth, huge body, sharp claws (like daggers), smoke from nose."
+      ],
+      "correctPoints": [
+        "All traits are described in detail and accurately."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided a very detailed and accurate description of Custard's fearsome traits, effectively contrasting with the initial perception."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "8(iv)",
+      "topic": "For Anne Gregory - Yeats' message about love",
+      "maxMarks": 3,
+      "awardedMarks": 3,
+      "studentAnswerSnippet": "'William Butler Yeats' signifying that everyone except God love people for only the outer appearance but not their inner beauty. The speaker mentions God in the poem to give it a Spiritual dimension... only divine love, that is, the type of love shown by God is the only form of love that is free from the glamour and outer beauty. God love people for their inner beauty...",
+      "pointsIdentified": [
+        "People love for outer appearance, not inner beauty.",
+        "God's love is divine/spiritual, free from glamour and outer beauty.",
+        "God loves for inner beauty."
+      ],
+      "correctPoints": [
+        "All key aspects of Yeats' message are clearly explained."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided a clear and well-explained answer, capturing the central theme of the poem regarding superficial versus divine love."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "8(v)",
+      "topic": "Gautama Buddha's story - Relevance",
+      "maxMarks": 3,
+      "awardedMarks": 3,
+      "studentAnswerSnippet": "Gautama Buddha's story stands true for each and every person on this earth regardless of their social and political status... whoever has taken birth on this earth has to die one day. Humans are mortal. All their power, wealth will be left behind... only good deeds of a person remains... 'no one can escape the cycle of life'. wise people are those who do not grieve.",
+      "pointsIdentified": [
+        "Universal relevance regardless of status.",
+        "Mortality of all beings.",
+        "Transience of power and wealth.",
+        "Permanence of good deeds.",
+        "Inescapable cycle of life.",
+        "Wisdom in not grieving over loss."
+      ],
+      "correctPoints": [
+        "All points are accurate and comprehensively covered."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided a comprehensive and insightful answer, highlighting the timeless wisdom and universal relevance of Buddha's teachings."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "9(i)",
+      "topic": "Griffin - Scientist vs. lawless person",
+      "maxMarks": 3,
+      "awardedMarks": 3,
+      "studentAnswerSnippet": "Griffin was a brilliant scientist but he was not a good person. He did not use his invention to help people, but to satisfy his own ego and do satanic deeds. He was a lawless person. His invention could be used to help his country... but he did not use it the right way. Patience would have been an asset for Griffin... Griffin was a scientist as well as a person prone to anger which proved to be a dangerous combination...",
+      "pointsIdentified": [
+        "Brilliant scientist, but antithesis to good scientists.",
+        "Used invention for ego and 'satanic deeds', not for public good.",
+        "Lawless nature.",
+        "Lacked patience and common sense.",
+        "Dangerous combination of brilliance and anger."
+      ],
+      "correctPoints": [
+        "All aspects of Griffin's dual nature are thoroughly explored."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided an excellent answer, thoroughly exploring both aspects of Griffin's character with strong supporting details and analysis."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "9(ii)",
+      "topic": "Bholi's teacher - Role in her life",
+      "maxMarks": 3,
+      "awardedMarks": 3,
+      "studentAnswerSnippet": "Bholi's teacher felt like an artist admiring her masterpiece'... Bholi was like a dumb cow. she used to stammer and was ugly with pock marks... it was Bholi's teacher who helped her gain confidence... when the old man demanded dowry, she was against it and spoke against it... Her teacher played a crucial role in transforming her... helped her transform from a dumb cow to a confident woman, that is, from Bholi - the simpleton to 'Sulekha'.",
+      "pointsIdentified": [
+        "Teacher as an artist admiring a masterpiece (Bholi's transformation).",
+        "Bholi's initial state (stammering, pock marks, 'dumb cow').",
+        "Teacher helped her gain confidence.",
+        "Enabled her to speak against dowry.",
+        "Crucial role in transforming her into a dignified, confident woman ('Sulekha')."
+      ],
+      "correctPoints": [
+        "All key aspects of the teacher's transformative impact are detailed."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided an outstanding answer, detailing the teacher's profound and transformative impact on Bholi's life with rich descriptive language and clear progression."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "10(i)",
+      "topic": "Childhood Memories (Goa Baker vs. Nelson Mandela)",
+      "maxMarks": 6,
+      "awardedMarks": 6,
+      "studentAnswerSnippet": "Childhood memories remind us of the days gone by... not everyone wants to remember their past, maybe because of the hardships they faced. Childhood of narrator in Goa: The narrator had a beautiful and a worth remembering childhood... sound of the baker's bamboo... beautiful smell of the breads and cakes... shares beautiful memories. Childhood of Nelson Mandela: Nelson Mandela thought his childhood to be free but the freedom he experienced was just an illusion... spent his childhood in one of the most harshest and inhumane societies... treated as slaves... racial domination. Comparision: narrator in Goa had enjoyed his childhood days and was free... Nelson Mandela sufferred from racial discrimination and spent his life fighting for equal rights... Goa has sweet memories... Mandela faced many hardships and challenges... No one would like to remember such a harsh past...",
+      "pointsIdentified": [
+        "Introduction on the nature of memories (positive vs. negative).",
+        "Goa narrator's positive memories: baker's bamboo, breads/cakes, sweet smells, beautiful memories.",
+        "Nelson Mandela's harsh childhood: illusion of freedom, racial discrimination, slavery, inhumane society, fighting for rights.",
+        "Clear comparison: Goa narrator enjoyed freedom vs. Mandela suffered hardships and fought for rights; sweet memories vs. harsh past no one wants to remember."
+      ],
+      "correctPoints": [
+        "All aspects of both childhoods are detailed and the comparison is comprehensive and insightful."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided an exceptionally well-structured and detailed answer, offering a clear contrast and comprehensive comparison between the two childhood experiences as requested, demonstrating excellent analytical and expressive skills."
+    },
+    {
+      "section": "C_Literature",
+      "questionNumber": "11(ii)",
+      "topic": "The Thief's Story - Importance of trust and values",
+      "maxMarks": 6,
+      "awardedMarks": 6,
+      "studentAnswerSnippet": "'The Thief's story' is an amazing story which shows us the importance of trust and values. Hari Singh was a thief. He started living at Anil's house to rob him. He befriended Anil and soon gained his trust. when Anil got a payment... Hari Singh... stole the money. But he could not run... His conscience pricked him as he did not want to break Anil's trust. He felt guilty and came back home... put the soggy notes back... Anil, the next day, on knowing everything didn't react. Even on knowing about this incidence, he accepted Hari with open hands. It was Anil's trust and good behaviour which brought Hari back on the good path. Thus the statement, 'Anil successfully addressed the situation by not addressing it at all'.",
+      "pointsIdentified": [
+        "Introduction on trust and values.",
+        "Hari's initial intent to rob Anil after gaining trust.",
+        "The act of theft.",
+        "Hari's conscience pricking him and his inability to betray trust.",
+        "Return of the stolen money.",
+        "Anil's non-reaction and acceptance, demonstrating his trust and good behavior.",
+        "Anil's actions leading to Hari's redemption and transformation.",
+        "The unique pedagogical approach of Anil ('not addressing it at all')."
+      ],
+      "correctPoints": [
+        "All key plot points and the central theme of trust and redemption are thoroughly covered."
+      ],
+      "missingOrImperfectPoints": [],
+      "examinerReason": "The student provided a very well-narrated and insightful answer, perfectly capturing the essence of the story and its moral message about the transformative power of trust and values. The answer is comprehensive and articulates the nuances of the characters' actions effectively."
+    }
+  ]
+}

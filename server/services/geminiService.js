@@ -1,0 +1,515 @@
+const { GoogleGenerativeAI } = require('@google/generative-ai');
+
+/**
+ * List of high-speed multimodal models for automatic failover / fallback
+ */
+const FALLBACK_MODELS = [
+  'gemini-3.1-flash-lite-preview',
+  'gemini-3-flash-preview',
+  'gemini-3.5-flash-lite',
+  'gemini-2.5-flash',
+  'gemini-flash-latest',
+  'gemini-2.5-pro',
+];
+
+/**
+ * Get pool of API keys (supports comma-separated GEMINI_API_KEYS or single GEMINI_API_KEY)
+ */
+function getKeyPool(providedKey) {
+  const keys = [];
+  if (providedKey && providedKey.trim() && providedKey !== 'your_gemini_api_key_here') {
+    keys.push(...providedKey.split(',').map((k) => k.trim()).filter(Boolean));
+  }
+  if (process.env.GEMINI_API_KEYS) {
+    keys.push(...process.env.GEMINI_API_KEYS.split(',').map((k) => k.trim()).filter(Boolean));
+  }
+  if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'your_gemini_api_key_here') {
+    keys.push(process.env.GEMINI_API_KEY.trim());
+  }
+  return [...new Set(keys)].filter((k) => k.length > 10);
+}
+
+/**
+ * Clean and parse JSON response from Gemini
+ */
+function cleanAndParseJSON(rawText) {
+  if (!rawText) return null;
+  let text = rawText.trim();
+  // Strip markdown code fences if present
+  if (text.startsWith('```json')) {
+    text = text.substring(7);
+  } else if (text.startsWith('```')) {
+    text = text.substring(3);
+  }
+  if (text.endsWith('```')) {
+    text = text.substring(0, text.length - 3);
+  }
+  text = text.trim();
+
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    const firstBrace = text.indexOf('{');
+    const lastBrace = text.lastIndexOf('}');
+    if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+      try {
+        return JSON.parse(text.substring(firstBrace, lastBrace + 1));
+      } catch (e) {
+        // continue
+      }
+    }
+
+    const firstSquare = text.indexOf('[');
+    const lastSquare = text.lastIndexOf(']');
+    if (firstSquare !== -1 && lastSquare !== -1 && lastSquare > firstSquare) {
+      try {
+        return JSON.parse(text.substring(firstSquare, lastSquare + 1));
+      } catch (e) {
+        // continue
+      }
+    }
+
+    console.error('Failed to parse JSON from Gemini response. Raw output:', text);
+    throw new Error('AI returned an invalid JSON structure: ' + err.message);
+  }
+}
+
+/**
+ * Robust execution with Key Rotation AND Model Failover
+ * (Automatically switches key/model if 429 quota or 503 is encountered)
+ */
+async function generateWithFallback({ apiKey, requestedModel, contents, responseMimeType = 'application/json' }) {
+  const keys = getKeyPool(apiKey);
+  if (keys.length === 0) {
+    throw new Error('Gemini API key is not configured. Please provide a valid API key in settings or .env');
+  }
+
+  const preferred = requestedModel || process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite-preview';
+  const modelsToTry = [
+    preferred,
+    ...FALLBACK_MODELS.filter((m) => m !== preferred),
+  ];
+
+  let lastError = null;
+
+  // Try across available keys in pool
+  for (let kIdx = 0; kIdx < keys.length; kIdx++) {
+    const currentKey = keys[kIdx];
+    const genAI = new GoogleGenerativeAI(currentKey);
+
+    // Try across models
+    for (const m of modelsToTry) {
+      try {
+        console.log(`🤖 Invoking Gemini model: ${m} (Key #${kIdx + 1}/${keys.length})...`);
+        const model = genAI.getGenerativeModel({
+          model: m,
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType,
+          },
+        });
+
+        const result = await model.generateContent(contents);
+        console.log(`✅ Success with Gemini model: ${m}`);
+        return result;
+      } catch (err) {
+        console.warn(`⚠️ Model ${m} with Key #${kIdx + 1} error: ${err.message}. Switching...`);
+        lastError = err;
+        // If 429 quota, 503 busy, or 404 not supported, try next model or next key
+        if (err.message.includes('429') || err.message.includes('503') || err.message.includes('404')) {
+          continue;
+        } else {
+          // Other error, break model loop to try next key
+          break;
+        }
+      }
+    }
+  }
+
+  if (lastError && lastError.message.includes('429')) {
+    throw new Error(
+      'Daily Free Tier Gemini quota (20 requests/day per key) reached. To make it UNLIMITED: attach billing in Google AI Studio / Google Cloud (Pay-as-you-go), OR add another free key in server/.env (e.g. GEMINI_API_KEYS=key1,key2).'
+    );
+  }
+
+  throw lastError;
+}
+
+/**
+ * Convert file buffer to Gemini inlineData Part
+ */
+function bufferToGenerativePart(buffer, mimeType) {
+  return {
+    inlineData: {
+      data: buffer.toString('base64'),
+      mimeType: mimeType || 'application/pdf',
+    },
+  };
+}
+
+/**
+ * Step 1: UNIVERSAL QUESTION PAPER EXTRACTION
+ * Works for ANY subject, ANY total marks, ANY question structure (School, College, Competitive)
+ */
+async function extractQuestions({ fileBuffer, mimeType, textInput, apiKey, modelName }) {
+  const prompt = `
+You are a Universal Academic Examination Paper Analyzer.
+Analyze the provided Question Paper document (PDF/image) or raw text and extract ALL examination questions, regardless of subject, academic level, or marks scheme.
+
+UNIVERSAL EXTRACTION RULES:
+1. ANY SUBJECT: Handles all subjects (Languages like English, Hindi; Sciences like Physics, Chemistry, Biology; Mathematics; Social Sciences; Engineering; Medical; Commerce; Law; etc.).
+2. ANY TOTAL MARKS & SCALE: Read maximum marks accurately for each question (e.g., 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 15, 20 marks). The sum of all questions must strictly equal the actual total paper marks printed on the paper (e.g. 80 marks, 100 marks, etc.).
+3. PRESERVE QUESTION NUMBERS & STRUCTURE: Extract questions exactly as labeled on the paper (e.g., "1", "Q1", "1(a)", "Section B - 3", "Part A - Question 4(i)").
+4. INTERNAL CHOICES ("OR" QUESTIONS): When a question contains an internal choice (e.g. "Attempt ANY ONE of the following: (A) or (B) [6 marks]"), DO NOT extract A and B as separate questions with separate marks. Keep it as ONE question with maxMarks set to the single choice weight (e.g. 6 marks), and place options inside subQuestions. Do NOT inflate the total paper marks with optional alternatives!
+5. PASSAGE-BASED / SECTIONAL QUESTIONS: For reading comprehension passages or case studies (e.g. Q1 with 10 subquestions of 1 mark each), set question maxMarks to the overall question marks (e.g. 10) and capture the individual items in subQuestions.
+6. RUBRICS & MODEL ANSWERS: If the question paper contains marking rubrics or reference answers, extract them. If not present, set markingCriteria: null and referenceAnswer: null.
+7. PAGE NUMBERS: Record which page each question appears on.
+
+Return ONLY a JSON object with this exact schema:
+{
+  "examMetadata": {
+    "examTitle": string | null,
+    "subject": string | null,
+    "grade": string | null,
+    "totalMarks": number | null,
+    "instructions": string | null
+  },
+  "questions": [
+    {
+      "id": string,
+      "questionNumber": string,
+      "questionText": string,
+      "maxMarks": number,
+      "subQuestions": [
+        {
+          "subNumber": string,
+          "text": string,
+          "marks": number | null
+        }
+      ],
+      "markingCriteria": string | null,
+      "referenceAnswer": string | null,
+      "pageNumber": number | string,
+      "missingMarksFlag": boolean,
+      "missingCriteriaFlag": boolean,
+      "notes": string | null
+    }
+  ]
+}
+`;
+
+  const contents = [];
+  if (fileBuffer) {
+    contents.push(bufferToGenerativePart(fileBuffer, mimeType));
+  }
+  if (textInput) {
+    contents.push({ text: `Additional / Raw text from Question Paper:\n${textInput}` });
+  }
+  contents.push({ text: prompt });
+
+  try {
+    const result = await generateWithFallback({
+      apiKey,
+      requestedModel: modelName,
+      contents,
+    });
+    const responseText = result.response.text();
+    const parsed = cleanAndParseJSON(responseText);
+
+    if (!parsed.questions || !Array.isArray(parsed.questions)) {
+      parsed.questions = [];
+    }
+
+    parsed.questions = parsed.questions.map((q, idx) => ({
+      id: q.id || `q_${idx + 1}`,
+      questionNumber: q.questionNumber || `Q${idx + 1}`,
+      questionText: q.questionText || '',
+      maxMarks: typeof q.maxMarks === 'number' && !isNaN(q.maxMarks) ? q.maxMarks : (q.missingMarksFlag ? 5 : 5),
+      subQuestions: Array.isArray(q.subQuestions) ? q.subQuestions : [],
+      markingCriteria: q.markingCriteria || null,
+      referenceAnswer: q.referenceAnswer || null,
+      pageNumber: q.pageNumber || 1,
+      missingMarksFlag: Boolean(q.missingMarksFlag),
+      missingCriteriaFlag: Boolean(q.missingCriteriaFlag || (!q.markingCriteria && !q.referenceAnswer)),
+      notes: q.notes || null,
+    }));
+
+    return parsed;
+  } catch (err) {
+    console.error('Error in extractQuestions:', err);
+    throw err;
+  }
+}
+
+/**
+ * Step 2: UNIVERSAL HANDWRITING OCR
+ * Reads student handwriting in any subject, style, or academic level
+ */
+async function extractHandwrittenAnswers({ fileBuffer, mimeType, questions = [], apiKey, modelName }) {
+  const questionsContext = questions.map((q) => ({
+    questionNumber: q.questionNumber,
+    questionText: q.questionText,
+    maxMarks: q.maxMarks,
+  }));
+
+  const prompt = `
+You are a Universal Academic Handwriting OCR Engine.
+Transcribe the student's handwritten responses from the provided examination answer sheet (PDF or image).
+
+UNIVERSAL OCR GUIDELINES:
+1. TARGET ONLY STUDENT HANDWRITING: Transcribe student handwritten answers. Ignore printed test instructions, sheet borders, school headers, or examiner stamps.
+2. PRESERVE AUTHENTIC STUDENT WORDING: Keep the student's exact vocabulary, spelling, grammatical phrasing, scientific equations, formulas, numerical steps, and explanations. Do not alter or summarize.
+3. MULTI-SUBJECT READINESS: Supports all subjects (Language essays, Science explanations & formulas, Maths workings, Social Studies, Law arguments, etc.).
+4. QUESTION MATCHING: Match each written answer to its corresponding question number (e.g. "Ans 1", "1(a)", "Q3").
+5. UNCLEAR HANDWRITING: If any word, equation, or phrase is smudged or ambiguous, transcribe the closest interpretation enclosed in [unclear: ...], e.g. "The law states that [unclear: pressure] is constant". Also add to the "unclearSegments" array so the examiner can review.
+6. PAGE NUMBERS & WORD COUNT: Record sheet page numbers and count words per answer.
+
+Provided question list for reference:
+${JSON.stringify(questionsContext, null, 2)}
+
+Return ONLY a JSON object with this exact schema:
+{
+  "answers": [
+    {
+      "questionNumber": string,
+      "studentAnswer": string,
+      "pageNumbers": number[],
+      "legibility": "clear" | "partially_clear" | "unclear",
+      "unclearSegments": string[],
+      "isNumberInferred": boolean,
+      "wordCount": number,
+      "confidenceScore": number
+    }
+  ],
+  "unassignedAnswers": [
+    {
+      "transcribedText": string,
+      "pageNumber": number,
+      "note": string
+    }
+  ],
+  "generalObservation": string
+}
+`;
+
+  const contents = [
+    bufferToGenerativePart(fileBuffer, mimeType),
+    { text: prompt },
+  ];
+
+  try {
+    const result = await generateWithFallback({
+      apiKey,
+      requestedModel: modelName,
+      contents,
+    });
+    const responseText = result.response.text();
+    const parsed = cleanAndParseJSON(responseText);
+
+    if (!parsed.answers || !Array.isArray(parsed.answers)) {
+      parsed.answers = [];
+    }
+
+    parsed.answers = parsed.answers.map((ans) => {
+      const words = (ans.studentAnswer || '').trim().split(/\s+/).filter(Boolean).length;
+      return {
+        ...ans,
+        wordCount: ans.wordCount || words,
+        unclearSegments: Array.isArray(ans.unclearSegments) ? ans.unclearSegments : [],
+        pageNumbers: Array.isArray(ans.pageNumbers) ? ans.pageNumbers : [1],
+        legibility: ans.legibility || 'clear',
+      };
+    });
+
+    return parsed;
+  } catch (err) {
+    console.error('Error in extractHandwrittenAnswers:', err);
+    throw err;
+  }
+}
+
+/**
+ * Step 3: UNIVERSAL ACADEMIC ANSWER EVALUATION
+ * Proportional grading for ANY question weight (0.5 to 20+ marks) across all subjects
+ */
+async function evaluateSingleAnswer({ question, studentAnswer, markingCriteria, referenceAnswer, maxMarks, apiKey, modelName }) {
+  const prompt = `
+You are a Universal Senior Academic Examiner.
+Evaluate the student's answer for the following question strictly based on conceptual accuracy, subject matter depth, and fair academic standards.
+
+QUESTION DETAILS:
+- Question Number: ${question.questionNumber}
+- Question Text: ${question.questionText}
+- Maximum Marks: ${maxMarks}
+- Teacher's Marking Criteria / Rubric: ${markingCriteria || 'Standard curriculum conceptual criteria.'}
+- Reference / Model Answer: ${referenceAnswer || 'Standard model answer for this subject and level.'}
+
+STUDENT'S EXTRACTED ANSWER:
+"""${studentAnswer || '(No answer provided by student)'}"""
+
+UNIVERSAL EVALUATION GUIDELINES:
+1. CONCEPTUAL ACCURACY OVER BULK: Do not award marks purely for length or verbosity. Grade on whether core concepts, formulas, reasons, or steps are accurate.
+2. DETAILED BREAKDOWN:
+   - "expectedConcepts": 3 to 6 key concepts required.
+   - "pointsWritten": valid points identified in student answer.
+   - "correctPoints": fully accurate points written by student.
+   - "partiallyCorrectPoints": points with minor inaccuracies or incomplete explanation.
+   - "incorrectPoints": factually or logically wrong claims.
+   - "missingPoints": expected concepts the student failed to mention.
+3. PROPORTIONAL MARKS:
+   - Must be between 0.0 and ${maxMarks}. NEVER exceed ${maxMarks}.
+   - Award partial marks where appropriate (e.g. 1.5/2, 3.5/5, 7/10).
+4. JUSTIFICATION & FEEDBACK: Provide clear reason for marks awarded and constructive advice.
+
+Return ONLY a JSON object with this exact schema:
+{
+  "questionNumber": "${question.questionNumber}",
+  "maxMarks": ${maxMarks},
+  "suggestedMarks": number,
+  "wordCount": number,
+  "pointCount": number,
+  "conceptualAccuracy": "High" | "Moderate" | "Low" | "Inaccurate" | "Unanswered",
+  "expectedConcepts": string[],
+  "pointsWritten": string[],
+  "correctPoints": string[],
+  "partiallyCorrectPoints": string[],
+  "incorrectPoints": string[],
+  "missingPoints": string[],
+  "relevantExamples": string | null,
+  "reasonForMarks": string,
+  "aiFeedback": string,
+  "isCriteriaMissingFlag": boolean
+}
+`;
+
+  try {
+    const result = await generateWithFallback({
+      apiKey,
+      requestedModel: modelName,
+      contents: [{ text: prompt }],
+    });
+    const responseText = result.response.text();
+    const parsed = cleanAndParseJSON(responseText);
+
+    let marks = Number(parsed.suggestedMarks);
+    if (isNaN(marks) || marks < 0) marks = 0;
+    if (marks > maxMarks) marks = maxMarks;
+    parsed.suggestedMarks = Math.round(marks * 10) / 10;
+
+    const words = (studentAnswer || '').trim().split(/\s+/).filter(Boolean).length;
+    parsed.wordCount = parsed.wordCount || words;
+    parsed.maxMarks = maxMarks;
+
+    return parsed;
+  } catch (err) {
+    console.error(`Error in evaluateSingleAnswer for Q${question.questionNumber}:`, err);
+    throw err;
+  }
+}
+
+/**
+ * Step 3 (Bulk): Evaluate all questions and answers
+ */
+async function evaluateAllAnswers({ questions = [], answers = [], apiKey, modelName }) {
+  const evaluations = [];
+
+  const answerMap = new Map();
+  answers.forEach((ans) => {
+    const qKey = String(ans.questionNumber).trim().toLowerCase();
+    answerMap.set(qKey, ans);
+  });
+
+  for (const q of questions) {
+    const qKey = String(q.questionNumber).trim().toLowerCase();
+    let studentAns = answerMap.get(qKey);
+    if (!studentAns) {
+      for (const [k, v] of answerMap.entries()) {
+        if (k.replace(/[^a-z0-9]/g, '') === qKey.replace(/[^a-z0-9]/g, '')) {
+          studentAns = v;
+          break;
+        }
+      }
+    }
+
+    const studentAnswerText = studentAns ? studentAns.studentAnswer : '';
+    const maxMarks = Number(q.maxMarks) || 5;
+
+    try {
+      const evaluation = await evaluateSingleAnswer({
+        question: q,
+        studentAnswer: studentAnswerText,
+        markingCriteria: q.markingCriteria,
+        referenceAnswer: q.referenceAnswer,
+        maxMarks: maxMarks,
+        apiKey,
+        modelName,
+      });
+
+      evaluations.push({
+        ...evaluation,
+        questionId: q.id,
+        questionText: q.questionText,
+        referenceAnswer: q.referenceAnswer,
+        markingCriteria: q.markingCriteria,
+        studentAnswer: studentAnswerText,
+        ocrUnclearSegments: studentAns ? studentAns.unclearSegments : [],
+        teacherAwardedMarks: evaluation.suggestedMarks,
+        teacherNotes: '',
+      });
+    } catch (err) {
+      console.error(`Failed to evaluate question ${q.questionNumber}:`, err);
+      evaluations.push({
+        questionNumber: q.questionNumber,
+        questionId: q.id,
+        questionText: q.questionText,
+        referenceAnswer: q.referenceAnswer,
+        markingCriteria: q.markingCriteria,
+        studentAnswer: studentAnswerText,
+        ocrUnclearSegments: [],
+        maxMarks: maxMarks,
+        suggestedMarks: 0,
+        teacherAwardedMarks: 0,
+        teacherNotes: 'Evaluation error: ' + err.message,
+        wordCount: 0,
+        pointCount: 0,
+        conceptualAccuracy: 'Evaluation Error',
+        expectedConcepts: [],
+        pointsWritten: [],
+        correctPoints: [],
+        partiallyCorrectPoints: [],
+        incorrectPoints: [],
+        missingPoints: [],
+        relevantExamples: null,
+        reasonForMarks: 'Error occurred during processing.',
+        aiFeedback: 'Please check your API key or re-run evaluation.',
+        isCriteriaMissingFlag: true,
+      });
+    }
+  }
+
+  return evaluations;
+}
+
+/**
+ * Verify Gemini API key
+ */
+async function verifyApiKey(apiKey) {
+  try {
+    const result = await generateWithFallback({
+      apiKey,
+      contents: [{ role: 'user', parts: [{ text: 'Respond with: {"status": "ok"}' }] }],
+    });
+    const parsed = cleanAndParseJSON(result.response.text());
+    return { valid: true, status: parsed?.status || 'ok' };
+  } catch (err) {
+    return { valid: false, error: err.message };
+  }
+}
+
+module.exports = {
+  extractQuestions,
+  extractHandwrittenAnswers,
+  evaluateSingleAnswer,
+  evaluateAllAnswers,
+  verifyApiKey,
+};
