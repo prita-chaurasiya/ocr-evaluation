@@ -294,7 +294,10 @@ UNIVERSAL OCR GUIDELINES:
 1. TARGET ONLY STUDENT HANDWRITING: Transcribe student handwritten answers. Ignore printed test instructions, sheet borders, school headers, or examiner stamps.
 2. PRESERVE AUTHENTIC STUDENT WORDING: Keep the student's exact vocabulary, spelling, grammatical phrasing, scientific equations, formulas, numerical steps, and explanations. Do not alter or summarize.
 3. MULTI-SUBJECT READINESS: Supports all subjects (Language essays, Science explanations & formulas, Maths workings, Social Studies, Law arguments, etc.).
-4. QUESTION MATCHING: Match each written answer to its corresponding question number (e.g. "Ans 1", "1(a)", "Q3").
+4. STRICT QUESTION MATCHING & SUBQUESTION AGGREGATION:
+   - Match and assign the transcribed answers directly to the EXACT "questionNumber" values in the "Provided question list for reference".
+   - If the student answered sub-parts (e.g. 1(i), 1(ii), 1(iii)... or 1a, 1b...), transcribe ALL of those parts under that single question number (e.g. "1"), labeling each part clearly inside the studentAnswer text (e.g. "[1(i)] ...\n\n[1(ii)] ...").
+   - If a question had internal choices (e.g. Question 5 or Question 10/11 A or B), map whichever option the student attempted to that exact questionNumber from the provided list.
 5. UNCLEAR HANDWRITING: If any word, equation, or phrase is smudged or ambiguous, transcribe the closest interpretation enclosed in [unclear: ...], e.g. "The law states that [unclear: pressure] is constant". Also add to the "unclearSegments" array so the examiner can review.
 6. PAGE NUMBERS & WORD COUNT: Record sheet page numbers and count words per answer.
 
@@ -354,6 +357,67 @@ Return ONLY a JSON object with this exact schema:
         legibility: ans.legibility || 'clear',
       };
     });
+
+    // Helper to extract base digit or identifier
+    const getBaseNum = (val) => {
+      if (!val) return '';
+      const m = String(val).match(/\d+/);
+      return m ? m[0] : String(val).trim().toLowerCase();
+    };
+
+    // If a reference question list is available, group/match sub-answers so they align 1:1 with questions
+    if (questions && questions.length > 0 && parsed.answers.length > 0) {
+      const groupedAnswers = [];
+
+      for (const q of questions) {
+        const qClean = String(q.questionNumber).trim().toLowerCase();
+        const qBase = getBaseNum(q.questionNumber);
+
+        // Find all answers matching this question number or sharing the same question base (e.g. 1(i), 1(ii) for Q1)
+        const matched = parsed.answers.filter((a) => {
+          const aClean = String(a.questionNumber).trim().toLowerCase();
+          const aBase = getBaseNum(a.questionNumber);
+          return aClean === qClean || (aBase && qBase && aBase === qBase);
+        });
+
+        if (matched.length > 0) {
+          const combinedText = matched.length === 1
+            ? matched[0].studentAnswer
+            : matched
+                .map((m) => {
+                  const tag = m.questionNumber && m.questionNumber !== q.questionNumber ? `[${m.questionNumber}] ` : '';
+                  return `${tag}${m.studentAnswer}`.trim();
+                })
+                .join('\n\n');
+
+          const allPages = [...new Set(matched.flatMap((m) => m.pageNumbers || []))];
+          const allUnclear = [...new Set(matched.flatMap((m) => m.unclearSegments || []))];
+          const words = combinedText.trim().split(/\s+/).filter(Boolean).length;
+
+          groupedAnswers.push({
+            questionNumber: q.questionNumber,
+            studentAnswer: combinedText,
+            pageNumbers: allPages.length ? allPages : [1],
+            legibility: matched.some((m) => m.legibility === 'unclear')
+              ? 'unclear'
+              : matched.some((m) => m.legibility === 'partially_clear')
+              ? 'partially_clear'
+              : 'clear',
+            unclearSegments: allUnclear,
+            isNumberInferred: matched.some((m) => m.isNumberInferred),
+            wordCount: words,
+            confidenceScore: matched[0].confidenceScore || 0.9,
+          });
+        }
+      }
+
+      // If grouping successfully matched questions, replace answers with groupedAnswers and keep any unmapped orphans
+      if (groupedAnswers.length > 0) {
+        const matchedBases = new Set(questions.map((q) => getBaseNum(q.questionNumber)));
+        const orphans = parsed.answers.filter((a) => !matchedBases.has(getBaseNum(a.questionNumber)));
+        parsed.answers = [...groupedAnswers, ...orphans];
+      }
+    }
 
     return parsed;
   } catch (err) {

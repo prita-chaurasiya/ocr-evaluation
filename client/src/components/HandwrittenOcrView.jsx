@@ -23,15 +23,26 @@ export default function HandwrittenOcrView({
 
   const handleAnswerChange = (qNum, newText) => {
     const updated = [...answers];
-    const idx = updated.findIndex((a) => String(a.questionNumber) === String(qNum));
+    const cleanQ = String(qNum).trim().toLowerCase();
+    const qBase = getBaseQuestionNum(qNum);
     const words = newText.trim().split(/\s+/).filter(Boolean).length;
+
+    const idx = updated.findIndex((a) => {
+      const aClean = String(a.questionNumber).trim().toLowerCase();
+      const aBase = getBaseQuestionNum(a.questionNumber);
+      return aClean === cleanQ || (aBase && qBase && aBase === qBase);
+    });
 
     if (idx !== -1) {
       updated[idx] = {
         ...updated[idx],
+        questionNumber: qNum,
         studentAnswer: newText,
         wordCount: words,
       };
+      // Keep only single consolidated entry for this base question
+      const filtered = updated.filter((a, i) => i === idx || getBaseQuestionNum(a.questionNumber) !== qBase);
+      onChangeAnswers(filtered);
     } else {
       updated.push({
         questionNumber: qNum,
@@ -42,13 +53,19 @@ export default function HandwrittenOcrView({
         wordCount: words,
         confidenceScore: 0.9,
       });
+      onChangeAnswers(updated);
     }
-    onChangeAnswers(updated);
   };
 
   const handleReplaceUnclearText = (qNum, oldPhrase, newPhrase) => {
     const updated = [...answers];
-    const idx = updated.findIndex((a) => String(a.questionNumber) === String(qNum));
+    const cleanQ = String(qNum).trim().toLowerCase();
+    const qBase = getBaseQuestionNum(qNum);
+    const idx = updated.findIndex((a) => {
+      const aClean = String(a.questionNumber).trim().toLowerCase();
+      const aBase = getBaseQuestionNum(a.questionNumber);
+      return aClean === cleanQ || (aBase && qBase && aBase === qBase);
+    });
     if (idx === -1) return;
 
     const currentText = updated[idx].studentAnswer || '';
@@ -72,12 +89,65 @@ export default function HandwrittenOcrView({
     setEditingSegment(null);
   };
 
+  const getBaseQuestionNum = (str) => {
+    if (!str) return '';
+    const m = String(str).match(/\d+/);
+    return m ? m[0] : String(str).trim().toLowerCase();
+  };
+
   const getAnswerForQuestion = (qNum) => {
+    if (!answers || answers.length === 0) return null;
     const cleanNum = String(qNum).trim().toLowerCase();
-    return answers.find((a) => {
+    const qBase = getBaseQuestionNum(qNum);
+
+    // 1. Direct exact or alphanumeric match
+    const exact = answers.find((a) => {
       const aNum = String(a.questionNumber).trim().toLowerCase();
       return aNum === cleanNum || aNum.replace(/[^a-z0-9]/g, '') === cleanNum.replace(/[^a-z0-9]/g, '');
     });
+    if (exact && exact.studentAnswer && exact.studentAnswer.trim()) {
+      return exact;
+    }
+
+    // 2. Base number match (e.g. qNum = "1" or "Q1", answers contains "1(i)", "1(ii)", "1(a)", etc.)
+    const matching = answers.filter((a) => {
+      const aBase = getBaseQuestionNum(a.questionNumber);
+      return aBase && qBase && aBase === qBase;
+    });
+
+    if (matching.length === 1) {
+      return matching[0];
+    }
+
+    if (matching.length > 1) {
+      // Aggregate multiple sub-answers (e.g. 1(i), 1(ii), 1(iii)...) into one readable answer block
+      const combinedText = matching
+        .map((a) => {
+          const subLabel = a.questionNumber && a.questionNumber !== qNum ? `[${a.questionNumber}] ` : '';
+          return `${subLabel}${a.studentAnswer}`.trim();
+        })
+        .join('\n\n');
+
+      const combinedWords = combinedText.trim().split(/\s+/).filter(Boolean).length;
+      const combinedPages = [...new Set(matching.flatMap((a) => a.pageNumbers || []))];
+      const combinedUnclear = [...new Set(matching.flatMap((a) => a.unclearSegments || []))];
+
+      return {
+        questionNumber: qNum,
+        studentAnswer: combinedText,
+        pageNumbers: combinedPages.length ? combinedPages : [1],
+        legibility: matching.some((a) => a.legibility === 'unclear')
+          ? 'unclear'
+          : matching.some((a) => a.legibility === 'partially_clear')
+          ? 'partially_clear'
+          : 'clear',
+        unclearSegments: combinedUnclear,
+        wordCount: combinedWords,
+        confidenceScore: 0.9,
+      };
+    }
+
+    return null;
   };
 
   const totalAnswered = questions.filter((q) => {
@@ -94,6 +164,9 @@ export default function HandwrittenOcrView({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-sm font-semibold text-slate-900 tracking-tight">Student Handwriting OCR Transcription</h2>
+            <span className="bg-blue-50 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded-md border border-blue-200/80 flex items-center gap-1">
+              <Sparkles className="w-3 h-3 text-blue-600" /> Google Gemini OCR
+            </span>
             <span className="bg-emerald-50 text-emerald-800 text-xs font-medium px-2 py-0.5 rounded-md border border-emerald-200/80">
               {totalAnswered} of {questions.length} Answered
             </span>
