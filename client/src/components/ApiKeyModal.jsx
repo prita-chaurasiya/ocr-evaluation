@@ -120,11 +120,9 @@ export default function ApiKeyModal({
               onChange={(e) => onChangeModel(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 bg-white"
             >
-              <option value="gemini-3.1-flash-lite-preview">Gemini 3.1 Flash-Lite (Recommended — Ultra Fast)</option>
-              <option value="gemini-3-flash-preview">Gemini 3 Flash</option>
-              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+              <option value="gemini-3-flash-preview">Gemini 3 Flash (Recommended — Stable & Fast)</option>
+              <option value="gemini-3.1-flash-lite-preview">Gemini 3.1 Flash-Lite</option>
               <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
-              <option value="gemini-2.5-pro">Gemini 2.5 Pro (Deep Reasoning)</option>
             </select>
             <p className="text-[11px] text-slate-500 mt-1">
               Supports automated model failover if free tier quota (20 req/day) is exceeded on any model.

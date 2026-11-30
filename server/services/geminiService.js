@@ -4,12 +4,9 @@ const { GoogleGenerativeAI } = require('@google/generative-ai');
  * List of high-speed multimodal models for automatic failover / fallback
  */
 const FALLBACK_MODELS = [
-  'gemini-3.1-flash-lite-preview',
   'gemini-3-flash-preview',
-  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite-preview',
   'gemini-2.5-flash',
-  'gemini-flash-latest',
-  'gemini-2.5-pro',
 ];
 
 /**
@@ -113,15 +110,10 @@ async function generateWithFallback({ apiKey, requestedModel, contents, response
         console.log(`✅ Success with Gemini model: ${m}`);
         return result;
       } catch (err) {
-        console.warn(`⚠️ Model ${m} with Key #${kIdx + 1} error: ${err.message}. Switching...`);
+        console.warn(`⚠️ Model ${m} with Key #${kIdx + 1} error: ${err.message}. Switching to next model...`);
         lastError = err;
-        // If 429 quota, 503 busy, or 404 not supported, try next model or next key
-        if (err.message.includes('429') || err.message.includes('503') || err.message.includes('404')) {
-          continue;
-        } else {
-          // Other error, break model loop to try next key
-          break;
-        }
+        // Automatically try next fallback model for quota (429), busy (503), deprecated (404), or transient fetch errors
+        continue;
       }
     }
   }
