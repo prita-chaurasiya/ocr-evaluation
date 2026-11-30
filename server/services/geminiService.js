@@ -509,93 +509,103 @@ async function evaluateAllAnswers({ questions = [], answers = [], apiKey, modelN
     return m ? m[0] : String(val).trim().toLowerCase();
   };
 
-  for (const q of questions) {
-    const qClean = String(q.questionNumber).trim().toLowerCase();
-    const qBase = getBaseNum(q.questionNumber);
+  // Evaluate in parallel batches of 3 questions to speed up processing and prevent gateway timeouts
+  const BATCH_SIZE = 3;
+  const evaluations = [];
 
-    // 1. Direct exact or alphanumeric clean match
-    let matched = answers.filter((a) => {
-      const aClean = String(a.questionNumber).trim().toLowerCase();
-      return aClean === qClean || aClean.replace(/[^a-z0-9]/g, '') === qClean.replace(/[^a-z0-9]/g, '');
-    });
+  for (let i = 0; i < questions.length; i += BATCH_SIZE) {
+    const batch = questions.slice(i, i + BATCH_SIZE);
+    const batchResults = await Promise.all(
+      batch.map(async (q) => {
+        const qClean = String(q.questionNumber).trim().toLowerCase();
+        const qBase = getBaseNum(q.questionNumber);
 
-    // 2. Base digit match (e.g. Q1 matches 1(i), 1(ii)...; Q5 matches 5(B)...; Q10 matches 10(A)...)
-    if (matched.length === 0 && qBase) {
-      matched = answers.filter((a) => {
-        const aBase = getBaseNum(a.questionNumber);
-        return aBase && aBase === qBase;
-      });
-    }
+        // 1. Direct exact or alphanumeric clean match
+        let matched = answers.filter((a) => {
+          const aClean = String(a.questionNumber).trim().toLowerCase();
+          return aClean === qClean || aClean.replace(/[^a-z0-9]/g, '') === qClean.replace(/[^a-z0-9]/g, '');
+        });
 
-    // 3. Aggregate student answer text if multiple subparts exist
-    let studentAnswerText = '';
-    let unclearSegments = [];
-    if (matched.length === 1) {
-      studentAnswerText = matched[0].studentAnswer || '';
-      unclearSegments = matched[0].unclearSegments || [];
-    } else if (matched.length > 1) {
-      studentAnswerText = matched
-        .map((m) => {
-          const tag = m.questionNumber && m.questionNumber !== q.questionNumber ? `[${m.questionNumber}] ` : '';
-          return `${tag}${m.studentAnswer}`.trim();
-        })
-        .join('\n\n');
-      unclearSegments = [...new Set(matched.flatMap((m) => m.unclearSegments || []))];
-    }
+        // 2. Base digit match (e.g. Q1 matches 1(i), 1(ii)...; Q5 matches 5(B)...; Q10 matches 10(A)...)
+        if (matched.length === 0 && qBase) {
+          matched = answers.filter((a) => {
+            const aBase = getBaseNum(a.questionNumber);
+            return aBase && aBase === qBase;
+          });
+        }
 
-    const maxMarks = Number(q.maxMarks) || 5;
+        // 3. Aggregate student answer text if multiple subparts exist
+        let studentAnswerText = '';
+        let unclearSegments = [];
+        if (matched.length === 1) {
+          studentAnswerText = matched[0].studentAnswer || '';
+          unclearSegments = matched[0].unclearSegments || [];
+        } else if (matched.length > 1) {
+          studentAnswerText = matched
+            .map((m) => {
+              const tag = m.questionNumber && m.questionNumber !== q.questionNumber ? `[${m.questionNumber}] ` : '';
+              return `${tag}${m.studentAnswer}`.trim();
+            })
+            .join('\n\n');
+          unclearSegments = [...new Set(matched.flatMap((m) => m.unclearSegments || []))];
+        }
 
-    try {
-      const evaluation = await evaluateSingleAnswer({
-        question: q,
-        studentAnswer: studentAnswerText,
-        markingCriteria: q.markingCriteria,
-        referenceAnswer: q.referenceAnswer,
-        maxMarks: maxMarks,
-        apiKey,
-        modelName,
-      });
+        const maxMarks = Number(q.maxMarks) || 5;
 
-      evaluations.push({
-        ...evaluation,
-        questionId: q.id,
-        questionText: q.questionText,
-        referenceAnswer: q.referenceAnswer,
-        markingCriteria: q.markingCriteria,
-        studentAnswer: studentAnswerText,
-        ocrUnclearSegments: unclearSegments,
-        teacherAwardedMarks: evaluation.suggestedMarks,
-        teacherNotes: '',
-      });
-    } catch (err) {
-      console.error(`Failed to evaluate question ${q.questionNumber}:`, err);
-      evaluations.push({
-        questionNumber: q.questionNumber,
-        questionId: q.id,
-        questionText: q.questionText,
-        referenceAnswer: q.referenceAnswer,
-        markingCriteria: q.markingCriteria,
-        studentAnswer: studentAnswerText,
-        ocrUnclearSegments: unclearSegments,
-        maxMarks: maxMarks,
-        suggestedMarks: 0,
-        teacherAwardedMarks: 0,
-        teacherNotes: 'Evaluation error: ' + err.message,
-        wordCount: 0,
-        pointCount: 0,
-        conceptualAccuracy: 'Evaluation Error',
-        expectedConcepts: [],
-        pointsWritten: [],
-        correctPoints: [],
-        partiallyCorrectPoints: [],
-        incorrectPoints: [],
-        missingPoints: [],
-        relevantExamples: null,
-        reasonForMarks: 'Error occurred during processing.',
-        aiFeedback: 'Please check your API key or re-run evaluation.',
-        isCriteriaMissingFlag: true,
-      });
-    }
+        try {
+          const evaluation = await evaluateSingleAnswer({
+            question: q,
+            studentAnswer: studentAnswerText,
+            markingCriteria: q.markingCriteria,
+            referenceAnswer: q.referenceAnswer,
+            maxMarks: maxMarks,
+            apiKey,
+            modelName,
+          });
+
+          return {
+            ...evaluation,
+            questionId: q.id,
+            questionText: q.questionText,
+            referenceAnswer: q.referenceAnswer,
+            markingCriteria: q.markingCriteria,
+            studentAnswer: studentAnswerText,
+            ocrUnclearSegments: unclearSegments,
+            teacherAwardedMarks: evaluation.suggestedMarks,
+            teacherNotes: '',
+          };
+        } catch (err) {
+          console.error(`Failed to evaluate question ${q.questionNumber}:`, err);
+          return {
+            questionNumber: q.questionNumber,
+            questionId: q.id,
+            questionText: q.questionText,
+            referenceAnswer: q.referenceAnswer,
+            markingCriteria: q.markingCriteria,
+            studentAnswer: studentAnswerText,
+            ocrUnclearSegments: unclearSegments,
+            maxMarks: maxMarks,
+            suggestedMarks: 0,
+            teacherAwardedMarks: 0,
+            teacherNotes: 'Evaluation error: ' + err.message,
+            wordCount: 0,
+            pointCount: 0,
+            conceptualAccuracy: 'Evaluation Error',
+            expectedConcepts: [],
+            pointsWritten: [],
+            correctPoints: [],
+            partiallyCorrectPoints: [],
+            incorrectPoints: [],
+            missingPoints: [],
+            relevantExamples: null,
+            reasonForMarks: 'Error occurred during processing.',
+            aiFeedback: 'Please check your API key or re-run evaluation.',
+            isCriteriaMissingFlag: true,
+          };
+        }
+      })
+    );
+    evaluations.push(...batchResults);
   }
 
   return evaluations;
