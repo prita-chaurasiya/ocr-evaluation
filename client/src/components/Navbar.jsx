@@ -14,6 +14,7 @@ export default function Navbar({
   apiKey,
   hasBackendKey,
   onOpenKeyModal,
+  onOpenSarvamModal,
   onLoadSample,
   onReset,
   currentStep,
@@ -95,6 +96,17 @@ export default function Navbar({
 
           {/* Action Tools */}
           <div className="flex items-center gap-2 flex-shrink-0">
+            {/* Sarvam AI OCR Benchmark Button */}
+            <button
+              type="button"
+              onClick={onOpenSarvamModal}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-orange-800 bg-orange-50 hover:bg-orange-100 border border-orange-200 transition-colors cursor-pointer shadow-2xs"
+              title="Test handwritten answer sheet parsing with Sarvam Document AI"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+              <span>Sarvam OCR Test</span>
+            </button>
+
             {/* Sample Exam Button */}
             <button
               type="button"

@@ -15,6 +15,7 @@ export default function HandwrittenOcrView({
   answers = [],
   onChangeAnswers,
   onProceedToEvaluation,
+  onOpenSarvamTest,
   generalObservation = '',
   loading = false,
 }) {
@@ -105,20 +106,34 @@ export default function HandwrittenOcrView({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onProceedToEvaluation}
-          disabled={totalAnswered === 0 || loading}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors shadow-2xs"
-        >
-          {loading ? (
-            <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-          ) : (
-            <Sparkles className="w-3.5 h-3.5" />
+        <div className="flex flex-wrap items-center gap-2">
+          {onOpenSarvamTest && (
+            <button
+              type="button"
+              onClick={onOpenSarvamTest}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-orange-900 bg-orange-50 hover:bg-orange-100 border border-orange-200 transition-colors shadow-2xs cursor-pointer"
+              title="Compare these Gemini results with Sarvam Document AI OCR"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-orange-600" />
+              <span>Compare with Sarvam AI OCR</span>
+            </button>
           )}
-          <span>Proceed to Step 4: AI Evaluation</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+
+          <button
+            type="button"
+            onClick={onProceedToEvaluation}
+            disabled={totalAnswered === 0 || loading}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors shadow-2xs"
+          >
+            {loading ? (
+              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Sparkles className="w-3.5 h-3.5" />
+            )}
+            <span>Proceed to Step 4: AI Evaluation</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
       {/* General OCR Observation Note if present */}

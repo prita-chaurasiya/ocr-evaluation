@@ -150,11 +150,20 @@ function bufferToGenerativePart(buffer, mimeType) {
 /**
  * Step 1: UNIVERSAL QUESTION PAPER EXTRACTION
  * Works for ANY subject, ANY total marks, ANY question structure (School, College, Competitive)
+ * Supports optional Teacher's Answer Key / Model Answers / Marking Scheme PDF/Image
  */
-async function extractQuestions({ fileBuffer, mimeType, textInput, apiKey, modelName }) {
+async function extractQuestions({
+  fileBuffer,
+  mimeType,
+  answerKeyBuffer,
+  answerKeyMimeType,
+  textInput,
+  apiKey,
+  modelName,
+}) {
   const prompt = `
 You are a Universal Academic Examination Paper Analyzer.
-Analyze the provided Question Paper document (PDF/image) or raw text and extract ALL examination questions, regardless of subject, academic level, or marks scheme.
+Analyze the provided Question Paper document (and optional Teacher's Answer Key / Marking Scheme) or raw text and extract ALL examination questions, regardless of subject, academic level, or marks scheme.
 
 UNIVERSAL EXTRACTION RULES:
 1. ANY SUBJECT: Handles all subjects (Languages like English, Hindi; Sciences like Physics, Chemistry, Biology; Mathematics; Social Sciences; Engineering; Medical; Commerce; Law; etc.).
@@ -162,7 +171,10 @@ UNIVERSAL EXTRACTION RULES:
 3. PRESERVE QUESTION NUMBERS & STRUCTURE: Extract questions exactly as labeled on the paper (e.g., "1", "Q1", "1(a)", "Section B - 3", "Part A - Question 4(i)").
 4. INTERNAL CHOICES ("OR" QUESTIONS): When a question contains an internal choice (e.g. "Attempt ANY ONE of the following: (A) or (B) [6 marks]"), DO NOT extract A and B as separate questions with separate marks. Keep it as ONE question with maxMarks set to the single choice weight (e.g. 6 marks), and place options inside subQuestions. Do NOT inflate the total paper marks with optional alternatives!
 5. PASSAGE-BASED / SECTIONAL QUESTIONS: For reading comprehension passages or case studies (e.g. Q1 with 10 subquestions of 1 mark each), set question maxMarks to the overall question marks (e.g. 10) and capture the individual items in subQuestions.
-6. RUBRICS & MODEL ANSWERS: If the question paper contains marking rubrics or reference answers, extract them. If not present, set markingCriteria: null and referenceAnswer: null.
+6. TEACHER'S ANSWER KEY & MODEL ANSWERS:
+   - If an official Answer Key / Marking Scheme document is attached alongside the question paper, extract the EXACT official model answers into "referenceAnswer" and the official grading criteria/rubric into "markingCriteria" for each corresponding question!
+   - When populated from the teacher's answer key, set "missingCriteriaFlag": false.
+   - If no answer key is attached, extract rubrics if printed or provide curriculum-standard model answers.
 7. PAGE NUMBERS: Record which page each question appears on.
 
 Return ONLY a JSON object with this exact schema:
@@ -200,10 +212,15 @@ Return ONLY a JSON object with this exact schema:
 
   const contents = [];
   if (fileBuffer) {
+    contents.push({ text: "DOCUMENT 1: Official Examination Question Paper (PDF/Image):" });
     contents.push(bufferToGenerativePart(fileBuffer, mimeType));
   }
+  if (answerKeyBuffer) {
+    contents.push({ text: "DOCUMENT 2: Teacher's Official Answer Key / Model Answers / Marking Scheme:" });
+    contents.push(bufferToGenerativePart(answerKeyBuffer, answerKeyMimeType));
+  }
   if (textInput) {
-    contents.push({ text: `Additional / Raw text from Question Paper:\n${textInput}` });
+    contents.push({ text: `Additional / Raw text from Question Paper or Answer Key:\n${textInput}` });
   }
   contents.push({ text: prompt });
 
@@ -231,8 +248,11 @@ Return ONLY a JSON object with this exact schema:
       pageNumber: q.pageNumber || 1,
       missingMarksFlag: Boolean(q.missingMarksFlag),
       missingCriteriaFlag: Boolean(q.missingCriteriaFlag || (!q.markingCriteria && !q.referenceAnswer)),
+      fromAnswerKey: Boolean(answerKeyBuffer && (q.referenceAnswer || q.markingCriteria)),
       notes: q.notes || null,
     }));
+
+    parsed.hasAnswerKey = Boolean(answerKeyBuffer);
 
     return parsed;
   } catch (err) {

@@ -14,6 +14,13 @@ const {
   verifyApiKey,
 } = require('./services/geminiService');
 
+const {
+  startParseJob,
+  getJobStatus,
+  getJobResults,
+  parseDocumentWaitUntilComplete,
+} = require('./services/sarvamService');
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -27,7 +34,7 @@ if (!fs.existsSync(uploadsDir)) {
 app.use(cors({
   origin: '*', // Allow all origins for dev / Render / Vercel
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'x-gemini-api-key'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'x-gemini-api-key', 'x-sarvam-api-key'],
 }));
 app.use(morgan('dev'));
 app.use(express.json({ limit: '50mb' }));
@@ -76,13 +83,22 @@ function getApiKey(req) {
   return req.headers['x-gemini-api-key'] || req.body?.apiKey || process.env.GEMINI_API_KEY;
 }
 
+/**
+ * Helper to get Sarvam API key from header, body, or env
+ */
+function getSarvamApiKey(req) {
+  return req.headers['x-sarvam-api-key'] || req.body?.sarvamApiKey || process.env.SARVAM_API_KEY;
+}
+
 // Health Check
 app.get('/api/health', (req, res) => {
   const hasEnvKey = Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'your_gemini_api_key_here');
+  const hasSarvamKey = Boolean(process.env.SARVAM_API_KEY && process.env.SARVAM_API_KEY !== 'your_sarvam_api_key_here' && process.env.SARVAM_API_KEY.trim() !== '');
   res.json({
     status: 'healthy',
     timestamp: new Date().toISOString(),
     geminiConfigured: hasEnvKey,
+    sarvamConfigured: hasSarvamKey,
     model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
   });
 });
@@ -102,14 +118,27 @@ app.post('/api/verify-api-key', async (req, res) => {
   }
 });
 
-// Extract Questions from Question Paper
-app.post('/api/extract-questions', upload.single('questionPaper'), async (req, res) => {
+// Extract Questions from Question Paper (with optional Teacher's Answer Key)
+const qpUpload = upload.fields([
+  { name: 'questionPaper', maxCount: 1 },
+  { name: 'answerKey', maxCount: 1 },
+]);
+
+app.post('/api/extract-questions', (req, res, next) => {
+  qpUpload(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ success: false, message: err.message });
+    }
+    next();
+  });
+}, async (req, res) => {
   try {
     const apiKey = getApiKey(req);
     const textInput = req.body.textInput;
-    const file = req.file;
+    const qpFile = req.files?.['questionPaper']?.[0] || req.file;
+    const akFile = req.files?.['answerKey']?.[0];
 
-    if (!file && !textInput) {
+    if (!qpFile && !textInput) {
       return res.status(400).json({
         success: false,
         message: 'Please upload a Question Paper PDF/image or provide question text.',
@@ -120,21 +149,40 @@ app.post('/api/extract-questions', upload.single('questionPaper'), async (req, r
     let mimeType = null;
     let fileInfo = null;
 
-    if (file) {
-      fileBuffer = fs.readFileSync(file.path);
-      mimeType = file.mimetype;
+    if (qpFile) {
+      fileBuffer = fs.readFileSync(qpFile.path);
+      mimeType = qpFile.mimetype;
       fileInfo = {
-        filename: file.filename,
-        originalName: file.originalname,
-        size: file.size,
-        mimeType: file.mimetype,
-        url: `/uploads/${file.filename}`,
+        filename: qpFile.filename,
+        originalName: qpFile.originalname,
+        size: qpFile.size,
+        mimeType: qpFile.mimetype,
+        url: `/uploads/${qpFile.filename}`,
       };
+    }
+
+    let answerKeyBuffer = null;
+    let answerKeyMimeType = null;
+    let answerKeyInfo = null;
+
+    if (akFile) {
+      answerKeyBuffer = fs.readFileSync(akFile.path);
+      answerKeyMimeType = akFile.mimetype;
+      answerKeyInfo = {
+        filename: akFile.filename,
+        originalName: akFile.originalname,
+        size: akFile.size,
+        mimeType: akFile.mimetype,
+        url: `/uploads/${akFile.filename}`,
+      };
+      console.log(`📑 Teacher's Answer Key provided: "${akFile.originalname}" (${akFile.size} bytes)`);
     }
 
     const extractionResult = await extractQuestions({
       fileBuffer,
       mimeType,
+      answerKeyBuffer,
+      answerKeyMimeType,
       textInput,
       apiKey,
       modelName: req.body.modelName,
@@ -144,6 +192,7 @@ app.post('/api/extract-questions', upload.single('questionPaper'), async (req, r
       success: true,
       data: extractionResult,
       fileInfo,
+      answerKeyInfo,
     });
   } catch (err) {
     console.error('Error extracting questions:', err);
@@ -291,6 +340,169 @@ app.post('/api/evaluate-all', async (req, res) => {
   }
 });
 
+// ==========================================
+// SARVAM AI DOCUMENT AI PARSE ENDPOINTS
+// ==========================================
+
+// Verify Sarvam API Key
+app.post('/api/sarvam/verify-key', async (req, res) => {
+  try {
+    const key = getSarvamApiKey(req);
+    if (!key || key === 'your_sarvam_api_key_here') {
+      return res.status(400).json({ success: false, message: 'No Sarvam API key provided' });
+    }
+    // Check key by making a lightweight request or checking format
+    const checkRes = await fetch('https://api.sarvam.ai/doc-ai/v1/job/dummy-check-id/status', {
+      headers: { 'api-subscription-key': key.trim() },
+    });
+    // 401 or 403 means bad key; 404 means key is authenticated but job doesn't exist (which confirms key is valid!)
+    if (checkRes.status === 401 || checkRes.status === 403) {
+      return res.status(401).json({ success: false, message: 'Invalid Sarvam API key (Unauthorized / Forbidden).' });
+    }
+    return res.json({ success: true, message: 'Sarvam API key authenticated successfully.' });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: 'Failed to verify Sarvam key: ' + err.message });
+  }
+});
+
+// Single-call End-to-End Sarvam Document Parse
+// Uploads PDF, waits for async processing, and returns page-wise extracted text
+app.post('/api/sarvam/parse', upload.single('answerSheet'), async (req, res) => {
+  try {
+    const apiKey = getSarvamApiKey(req);
+    const file = req.file;
+
+    if (!file) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please upload a handwritten answer sheet PDF for Sarvam Document AI parsing.',
+      });
+    }
+
+    const fileBuffer = fs.readFileSync(file.path);
+    const language = req.body.language || 'en-IN'; // 'en-IN' for English, 'hi-IN' for Hindi
+    const contentType = req.body.contentType || 'handwritten'; // 'handwritten' or 'mixed'
+
+    console.log(`📥 [Sarvam Parse Route] Received file "${file.originalname}" (${file.size} bytes). Language: ${language}`);
+
+    const parseResults = await parseDocumentWaitUntilComplete({
+      fileBuffer,
+      filename: file.originalname,
+      language,
+      contentType,
+      apiKey,
+      pollIntervalMs: 2000,
+      maxWaitMs: 240000, // 4 mins
+    });
+
+    res.json({
+      success: true,
+      data: parseResults,
+      fileInfo: {
+        filename: file.filename,
+        originalName: file.originalname,
+        size: file.size,
+        mimeType: file.mimetype,
+        url: `/uploads/${file.filename}`,
+      },
+    });
+  } catch (err) {
+    console.error('❌ Error in Sarvam Document Parse route:', err);
+    res.status(500).json({
+      success: false,
+      message: err.message || 'Failed to parse document with Sarvam Document AI',
+    });
+  }
+});
+
+// Step 1: Submit Sarvam Parse Job asynchronously
+app.post('/api/sarvam/job/start', upload.single('answerSheet'), async (req, res) => {
+  try {
+    const apiKey = getSarvamApiKey(req);
+    const file = req.file;
+
+    if (!file) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please upload a PDF document for Sarvam parsing.',
+      });
+    }
+
+    const fileBuffer = fs.readFileSync(file.path);
+    const language = req.body.language || 'en-IN';
+    const contentType = req.body.contentType || 'handwritten';
+
+    const job = await startParseJob({
+      fileBuffer,
+      filename: file.originalname,
+      language,
+      contentType,
+      outputFormat: 'json',
+      apiKey,
+    });
+
+    res.json({
+      success: true,
+      jobId: job.jobId,
+      status: job.status,
+      fileInfo: {
+        filename: file.filename,
+        originalName: file.originalname,
+        size: file.size,
+        mimeType: file.mimetype,
+        url: `/uploads/${file.filename}`,
+      },
+    });
+  } catch (err) {
+    console.error('❌ Error starting Sarvam parse job:', err);
+    res.status(500).json({
+      success: false,
+      message: err.message || 'Failed to start Sarvam parse job',
+    });
+  }
+});
+
+// Step 2: Poll Sarvam Parse Job Status
+app.get('/api/sarvam/job/:jobId/status', async (req, res) => {
+  try {
+    const apiKey = getSarvamApiKey(req);
+    const { jobId } = req.params;
+
+    const statusObj = await getJobStatus(jobId, apiKey);
+    res.json({
+      success: true,
+      ...statusObj,
+    });
+  } catch (err) {
+    console.error(`❌ Error fetching Sarvam job status for ${req.params.jobId}:`, err);
+    res.status(500).json({
+      success: false,
+      message: err.message || 'Failed to fetch Sarvam job status',
+    });
+  }
+});
+
+// Step 3: Fetch Sarvam Parse Job Results
+app.get('/api/sarvam/job/:jobId/results', async (req, res) => {
+  try {
+    const apiKey = getSarvamApiKey(req);
+    const { jobId } = req.params;
+
+    const results = await getJobResults(jobId, apiKey);
+    res.json({
+      success: true,
+      data: results,
+    });
+  } catch (err) {
+    console.error(`❌ Error fetching Sarvam job results for ${req.params.jobId}:`, err);
+    const statusCode = err.message && err.message.includes('still running') ? 409 : 500;
+    res.status(statusCode).json({
+      success: false,
+      message: err.message || 'Failed to fetch Sarvam job results',
+    });
+  }
+});
+
 // Delete uploaded file
 app.post('/api/delete-upload', (req, res) => {
   const { filename } = req.body;
@@ -310,6 +522,17 @@ app.post('/api/delete-upload', (req, res) => {
   } else {
     res.json({ success: true, message: 'File already removed' });
   }
+});
+
+// Global JSON Error Handler (Prevents Express from ever returning HTML <!DOCTYPE>)
+app.use((err, req, res, next) => {
+  console.error('Express Server Error:', err);
+  const statusCode = err.status || err.statusCode || (err.name === 'MulterError' ? 400 : 500);
+  res.status(statusCode).json({
+    success: false,
+    message: err.message || 'An unexpected server error occurred',
+    code: err.code || null,
+  });
 });
 
 // Start Express Server

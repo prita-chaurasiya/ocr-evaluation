@@ -7,6 +7,7 @@ import ExtractedQuestionsView from './components/ExtractedQuestionsView';
 import HandwrittenOcrView from './components/HandwrittenOcrView';
 import EvaluationView from './components/EvaluationView';
 import ResultDashboard from './components/ResultDashboard';
+import SarvamParseModal from './components/SarvamParseModal';
 
 import {
   sampleStudent,
@@ -37,6 +38,7 @@ export default function App() {
   const [modelName, setModelName] = useState(() => localStorage.getItem('examinai_model') || 'gemini-3-flash-preview');
   const [hasBackendKey, setHasBackendKey] = useState(false);
   const [isKeyModalOpen, setIsKeyModalOpen] = useState(false);
+  const [isSarvamModalOpen, setIsSarvamModalOpen] = useState(false);
 
   // Student & Exam information
   const [student, setStudent] = useState({
@@ -53,6 +55,12 @@ export default function App() {
   const [qpStatus, setQpStatus] = useState('idle'); // 'idle'|'uploading'|'processing'|'done'|'error'
   const [qpProgress, setQpProgress] = useState(0);
   const [qpMessage, setQpMessage] = useState('');
+
+  // Teacher's Answer Key / Model Answers (Optional)
+  const [answerKeyFile, setAnswerKeyFile] = useState(null);
+  const [akStatus, setAkStatus] = useState('idle');
+  const [akProgress, setAkProgress] = useState(0);
+  const [akMessage, setAkMessage] = useState('');
 
   const [answerSheetFile, setAnswerSheetFile] = useState(null);
   const [asStatus, setAsStatus] = useState('idle');
@@ -126,6 +134,10 @@ export default function App() {
       setQpStatus('idle');
       setQpProgress(0);
       setQpMessage('');
+      setAnswerKeyFile(null);
+      setAkStatus('idle');
+      setAkProgress(0);
+      setAkMessage('');
       setAnswerSheetFile(null);
       setAsStatus('idle');
       setAsProgress(0);
@@ -155,13 +167,24 @@ export default function App() {
     }
 
     setIsProcessing(true);
-    setProcessingStatusText('Analyzing Question Paper and extracting questions with Gemini AI...');
+    setProcessingStatusText(
+      answerKeyFile
+        ? "Analyzing Question Paper & Teacher's Answer Key with Gemini AI..."
+        : 'Analyzing Question Paper and extracting questions with Gemini AI...'
+    );
     setQpStatus('processing');
     setQpMessage('Analyzing Question Paper using Gemini AI...');
+    if (answerKeyFile) {
+      setAkStatus('processing');
+      setAkMessage('Extracting official reference answers and marking criteria...');
+    }
     setGlobalError('');
 
     const formData = new FormData();
     formData.append('questionPaper', questionPaperFile);
+    if (answerKeyFile) {
+      formData.append('answerKey', answerKeyFile);
+    }
     formData.append('modelName', modelName);
 
     try {
@@ -173,7 +196,17 @@ export default function App() {
         body: formData,
       });
 
-      const data = await res.json();
+      const resText = await res.text();
+      let data;
+      try {
+        data = JSON.parse(resText);
+      } catch (parseErr) {
+        if (resText.includes('<!DOCTYPE') || resText.includes('<html')) {
+          throw new Error('Backend server is temporarily waking up or unavailable. Please wait 10 seconds and try again.');
+        }
+        throw new Error(`Server returned unexpected response (${res.status}): ${resText.substring(0, 100)}`);
+      }
+
       if (!res.ok || !data.success) {
         throw new Error(data.message || 'Failed to extract questions');
       }
@@ -192,11 +225,19 @@ export default function App() {
 
       setQpStatus('done');
       setQpMessage(`Successfully extracted ${extracted.questions?.length || 0} questions.`);
+      if (answerKeyFile) {
+        setAkStatus('done');
+        setAkMessage('Official reference answers populated from Answer Key.');
+      }
       setCurrentStep(2);
     } catch (err) {
       console.error(err);
       setQpStatus('error');
       setQpMessage(err.message);
+      if (answerKeyFile) {
+        setAkStatus('error');
+        setAkMessage(err.message);
+      }
       setGlobalError(err.message);
     } finally {
       setIsProcessing(false);
@@ -234,7 +275,17 @@ export default function App() {
         body: formData,
       });
 
-      const data = await res.json();
+      const resText = await res.text();
+      let data;
+      try {
+        data = JSON.parse(resText);
+      } catch (parseErr) {
+        if (resText.includes('<!DOCTYPE') || resText.includes('<html')) {
+          throw new Error('Backend server is temporarily waking up or unavailable. Please wait 10 seconds and try again.');
+        }
+        throw new Error(`Server returned unexpected response (${res.status}): ${resText.substring(0, 100)}`);
+      }
+
       if (!res.ok || !data.success) {
         throw new Error(data.message || 'Failed to transcribe handwritten answers');
       }
@@ -287,7 +338,17 @@ export default function App() {
         }),
       });
 
-      const data = await res.json();
+      const resText = await res.text();
+      let data;
+      try {
+        data = JSON.parse(resText);
+      } catch (parseErr) {
+        if (resText.includes('<!DOCTYPE') || resText.includes('<html')) {
+          throw new Error('Backend server is temporarily waking up or unavailable. Please wait 10 seconds and try again.');
+        }
+        throw new Error(`Server returned unexpected response (${res.status}): ${resText.substring(0, 100)}`);
+      }
+
       if (!res.ok || !data.success) {
         throw new Error(data.message || 'Failed to evaluate answers');
       }
@@ -310,6 +371,7 @@ export default function App() {
         apiKey={apiKey}
         hasBackendKey={hasBackendKey}
         onOpenKeyModal={() => setIsKeyModalOpen(true)}
+        onOpenSarvamModal={() => setIsSarvamModalOpen(true)}
         onLoadSample={handleLoadSample}
         onReset={handleReset}
         currentStep={currentStep}
@@ -345,57 +407,92 @@ export default function App() {
             <StudentInfoForm student={student} onChange={setStudent} />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <FileUploadZone
-                title="1. Question Paper PDF / Image"
-                subtitle="Upload the official question paper with questions and marks"
-                file={questionPaperFile}
-                onFileSelect={(f) => {
-                  setQuestionPaperFile(f);
-                  setQpStatus('idle');
-                  setQpMessage('');
-                }}
-                onFileRemove={() => {
-                  setQuestionPaperFile(null);
-                  setQpStatus('idle');
-                  setQpMessage('');
-                }}
-                status={qpStatus}
-                progress={qpProgress}
-                statusMessage={qpMessage}
-                badge="Required"
-                colorScheme="blue"
-              />
+              {/* Left Column: 1. Question Paper & Teacher's Model Answer Key right underneath */}
+              <div className="space-y-6">
+                <FileUploadZone
+                  title="1. Question Paper PDF / Image"
+                  subtitle="Upload the official question paper with questions and marks"
+                  file={questionPaperFile}
+                  onFileSelect={(f) => {
+                    setQuestionPaperFile(f);
+                    setQpStatus('idle');
+                    setQpMessage('');
+                  }}
+                  onFileRemove={() => {
+                    setQuestionPaperFile(null);
+                    setQpStatus('idle');
+                    setQpMessage('');
+                  }}
+                  status={qpStatus}
+                  progress={qpProgress}
+                  statusMessage={qpMessage}
+                  badge="Required"
+                  colorScheme="blue"
+                />
 
-              <FileUploadZone
-                title="2. Student Handwritten Answer Sheet"
-                subtitle="Upload the student's handwritten answer script (PDF or images)"
-                file={answerSheetFile}
-                onFileSelect={(f) => {
-                  setAnswerSheetFile(f);
-                  setAsStatus('idle');
-                  setAsMessage('');
-                }}
-                onFileRemove={() => {
-                  setAnswerSheetFile(null);
-                  setAsStatus('idle');
-                  setAsMessage('');
-                }}
-                status={asStatus}
-                progress={asProgress}
-                statusMessage={asMessage}
-                badge="Required"
-                colorScheme="indigo"
-              />
+                {/* Teacher's Model Answer Key / Marking Scheme directly below Question Paper */}
+                <FileUploadZone
+                  title="Teacher's Model Answer Key / Marking Scheme"
+                  subtitle="Optional: Upload official model answers / marking scheme to evaluate with 100% exact benchmark"
+                  file={answerKeyFile}
+                  onFileSelect={(f) => {
+                    setAnswerKeyFile(f);
+                    setAkStatus('idle');
+                    setAkMessage('');
+                  }}
+                  onFileRemove={() => {
+                    setAnswerKeyFile(null);
+                    setAkStatus('idle');
+                    setAkMessage('');
+                  }}
+                  status={akStatus}
+                  progress={akProgress}
+                  statusMessage={akMessage}
+                  badge="Optional / Recommended"
+                  colorScheme="emerald"
+                />
+              </div>
+
+              {/* Right Column: 2. Student Handwritten Answer Sheet */}
+              <div className="h-full">
+                <FileUploadZone
+                  title="2. Student Handwritten Answer Sheet"
+                  subtitle="Upload the student's handwritten answer script (PDF or images)"
+                  file={answerSheetFile}
+                  onFileSelect={(f) => {
+                    setAnswerSheetFile(f);
+                    setAsStatus('idle');
+                    setAsMessage('');
+                  }}
+                  onFileRemove={() => {
+                    setAnswerSheetFile(null);
+                    setAsStatus('idle');
+                    setAsMessage('');
+                  }}
+                  status={asStatus}
+                  progress={asProgress}
+                  statusMessage={asMessage}
+                  badge="Required"
+                  colorScheme="indigo"
+                />
+              </div>
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-between p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs gap-4">
               <div className="text-xs text-slate-500 text-center sm:text-left">
                 {!questionPaperFile && !answerSheetFile ? (
-                  <span>Upload both documents to begin automated AI evaluation.</span>
+                  <span>Upload question paper and student handwritten sheet to begin automated AI evaluation.</span>
                 ) : (
-                  <span className="text-emerald-600 font-medium flex items-center gap-1 justify-center sm:justify-start">
-                    <CheckCircle2 className="w-4 h-4" /> Ready to process examination documents
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-emerald-600 font-medium flex items-center gap-1 justify-center sm:justify-start">
+                      <CheckCircle2 className="w-4 h-4" /> Ready to process examination documents
+                    </span>
+                    {answerKeyFile && (
+                      <span className="text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded text-[11px] font-semibold">
+                        ✓ Teacher's Answer Key Included
+                      </span>
+                    )}
+                  </div>
                 )}
               </div>
 
@@ -451,6 +548,7 @@ export default function App() {
             answers={handwrittenAnswers}
             onChangeAnswers={setHandwrittenAnswers}
             onProceedToEvaluation={handleRunEvaluation}
+            onOpenSarvamTest={() => setIsSarvamModalOpen(true)}
             onReExtractOcr={answerSheetFile ? handleExtractAnswers : null}
             generalObservation={generalObservation}
             loading={isProcessing}
@@ -521,6 +619,14 @@ export default function App() {
         modelName={modelName}
         onChangeModel={handleChangeModel}
         hasBackendKey={hasBackendKey}
+      />
+
+      {/* Sarvam AI Document Parse Benchmark Modal */}
+      <SarvamParseModal
+        isOpen={isSarvamModalOpen}
+        onClose={() => setIsSarvamModalOpen(false)}
+        answerSheetFile={answerSheetFile}
+        existingGeminiAnswers={handwrittenAnswers}
       />
     </div>
   );
