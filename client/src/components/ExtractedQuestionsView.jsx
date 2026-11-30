@@ -12,6 +12,20 @@ import {
   BookOpen,
 } from 'lucide-react';
 
+function toDisplayString(val) {
+  if (val === null || val === undefined) return '';
+  if (typeof val === 'string') return val;
+  if (Array.isArray(val)) {
+    return val.map((item) => (typeof item === 'object' ? JSON.stringify(item) : String(item))).join('\n');
+  }
+  if (typeof val === 'object') {
+    return Object.entries(val)
+      .map(([k, v]) => `[${k}]: ${typeof v === 'object' ? JSON.stringify(v) : v}`)
+      .join('\n\n');
+  }
+  return String(val);
+}
+
 export default function ExtractedQuestionsView({
   questions = [],
   hasAnswerSheet = false,
@@ -327,7 +341,7 @@ export default function ExtractedQuestionsView({
                     </div>
                     <textarea
                       rows={3}
-                      value={q.markingCriteria || ''}
+                      value={toDisplayString(q.markingCriteria)}
                       onChange={(e) => handleUpdate(idx, 'markingCriteria', e.target.value)}
                       placeholder="e.g. 1. Definition (1 mark) 2. Key components (2 marks)..."
                       className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-800 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/15 focus:border-blue-500 transition-colors"
@@ -351,7 +365,7 @@ export default function ExtractedQuestionsView({
                     </div>
                     <textarea
                       rows={3}
-                      value={q.referenceAnswer || ''}
+                      value={toDisplayString(q.referenceAnswer)}
                       onChange={(e) => handleUpdate(idx, 'referenceAnswer', e.target.value)}
                       placeholder="Standard reference answer or expected student arguments..."
                       className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-800 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/15 focus:border-blue-500 transition-colors"

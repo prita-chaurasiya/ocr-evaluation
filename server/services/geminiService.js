@@ -237,14 +237,28 @@ Return ONLY a JSON object with this exact schema:
       parsed.questions = [];
     }
 
+    function stringifyValue(val) {
+      if (!val) return null;
+      if (typeof val === 'string') return val;
+      if (Array.isArray(val)) {
+        return val.map((item) => (typeof item === 'object' ? JSON.stringify(item) : String(item))).join('\n');
+      }
+      if (typeof val === 'object') {
+        return Object.entries(val)
+          .map(([k, v]) => `[${k}]: ${typeof v === 'object' ? JSON.stringify(v) : v}`)
+          .join('\n\n');
+      }
+      return String(val);
+    }
+
     parsed.questions = parsed.questions.map((q, idx) => ({
       id: q.id || `q_${idx + 1}`,
       questionNumber: q.questionNumber || `Q${idx + 1}`,
-      questionText: q.questionText || '',
+      questionText: typeof q.questionText === 'object' ? JSON.stringify(q.questionText) : (q.questionText || ''),
       maxMarks: typeof q.maxMarks === 'number' && !isNaN(q.maxMarks) ? q.maxMarks : (q.missingMarksFlag ? 5 : 5),
       subQuestions: Array.isArray(q.subQuestions) ? q.subQuestions : [],
-      markingCriteria: q.markingCriteria || null,
-      referenceAnswer: q.referenceAnswer || null,
+      markingCriteria: stringifyValue(q.markingCriteria),
+      referenceAnswer: stringifyValue(q.referenceAnswer),
       pageNumber: q.pageNumber || 1,
       missingMarksFlag: Boolean(q.missingMarksFlag),
       missingCriteriaFlag: Boolean(q.missingCriteriaFlag || (!q.markingCriteria && !q.referenceAnswer)),
