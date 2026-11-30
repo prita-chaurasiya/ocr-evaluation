@@ -511,25 +511,46 @@ Return ONLY a JSON object with this exact schema:
 async function evaluateAllAnswers({ questions = [], answers = [], apiKey, modelName }) {
   const evaluations = [];
 
-  const answerMap = new Map();
-  answers.forEach((ans) => {
-    const qKey = String(ans.questionNumber).trim().toLowerCase();
-    answerMap.set(qKey, ans);
-  });
+  const getBaseNum = (val) => {
+    if (!val) return '';
+    const m = String(val).match(/\d+/);
+    return m ? m[0] : String(val).trim().toLowerCase();
+  };
 
   for (const q of questions) {
-    const qKey = String(q.questionNumber).trim().toLowerCase();
-    let studentAns = answerMap.get(qKey);
-    if (!studentAns) {
-      for (const [k, v] of answerMap.entries()) {
-        if (k.replace(/[^a-z0-9]/g, '') === qKey.replace(/[^a-z0-9]/g, '')) {
-          studentAns = v;
-          break;
-        }
-      }
+    const qClean = String(q.questionNumber).trim().toLowerCase();
+    const qBase = getBaseNum(q.questionNumber);
+
+    // 1. Direct exact or alphanumeric clean match
+    let matched = answers.filter((a) => {
+      const aClean = String(a.questionNumber).trim().toLowerCase();
+      return aClean === qClean || aClean.replace(/[^a-z0-9]/g, '') === qClean.replace(/[^a-z0-9]/g, '');
+    });
+
+    // 2. Base digit match (e.g. Q1 matches 1(i), 1(ii)...; Q5 matches 5(B)...; Q10 matches 10(A)...)
+    if (matched.length === 0 && qBase) {
+      matched = answers.filter((a) => {
+        const aBase = getBaseNum(a.questionNumber);
+        return aBase && aBase === qBase;
+      });
     }
 
-    const studentAnswerText = studentAns ? studentAns.studentAnswer : '';
+    // 3. Aggregate student answer text if multiple subparts exist
+    let studentAnswerText = '';
+    let unclearSegments = [];
+    if (matched.length === 1) {
+      studentAnswerText = matched[0].studentAnswer || '';
+      unclearSegments = matched[0].unclearSegments || [];
+    } else if (matched.length > 1) {
+      studentAnswerText = matched
+        .map((m) => {
+          const tag = m.questionNumber && m.questionNumber !== q.questionNumber ? `[${m.questionNumber}] ` : '';
+          return `${tag}${m.studentAnswer}`.trim();
+        })
+        .join('\n\n');
+      unclearSegments = [...new Set(matched.flatMap((m) => m.unclearSegments || []))];
+    }
+
     const maxMarks = Number(q.maxMarks) || 5;
 
     try {
@@ -550,7 +571,7 @@ async function evaluateAllAnswers({ questions = [], answers = [], apiKey, modelN
         referenceAnswer: q.referenceAnswer,
         markingCriteria: q.markingCriteria,
         studentAnswer: studentAnswerText,
-        ocrUnclearSegments: studentAns ? studentAns.unclearSegments : [],
+        ocrUnclearSegments: unclearSegments,
         teacherAwardedMarks: evaluation.suggestedMarks,
         teacherNotes: '',
       });
@@ -563,7 +584,7 @@ async function evaluateAllAnswers({ questions = [], answers = [], apiKey, modelN
         referenceAnswer: q.referenceAnswer,
         markingCriteria: q.markingCriteria,
         studentAnswer: studentAnswerText,
-        ocrUnclearSegments: [],
+        ocrUnclearSegments: unclearSegments,
         maxMarks: maxMarks,
         suggestedMarks: 0,
         teacherAwardedMarks: 0,

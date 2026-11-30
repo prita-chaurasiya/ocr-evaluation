@@ -150,6 +150,25 @@ export default function HandwrittenOcrView({
     return null;
   };
 
+  const handleProceed = () => {
+    const consolidated = questions.map((q) => {
+      const existing = getAnswerForQuestion(q.questionNumber);
+      return (
+        existing || {
+          questionNumber: q.questionNumber,
+          studentAnswer: '',
+          pageNumbers: [1],
+          legibility: 'clear',
+          unclearSegments: [],
+          wordCount: 0,
+          confidenceScore: 0.9,
+        }
+      );
+    });
+    onChangeAnswers(consolidated);
+    onProceedToEvaluation();
+  };
+
   const totalAnswered = questions.filter((q) => {
     const ans = getAnswerForQuestion(q.questionNumber);
     return ans && ans.studentAnswer && ans.studentAnswer.trim().length > 0;
@@ -194,7 +213,7 @@ export default function HandwrittenOcrView({
 
           <button
             type="button"
-            onClick={onProceedToEvaluation}
+            onClick={handleProceed}
             disabled={totalAnswered === 0 || loading}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors shadow-2xs"
           >
@@ -349,7 +368,7 @@ export default function HandwrittenOcrView({
           </div>
           <button
             type="button"
-            onClick={onProceedToEvaluation}
+            onClick={handleProceed}
             disabled={totalAnswered === 0 || loading}
             className="flex items-center justify-center gap-1.5 px-5 py-2 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors shadow-2xs w-full sm:w-auto"
           >
