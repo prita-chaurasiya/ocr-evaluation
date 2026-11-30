@@ -1,4 +1,10 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
+let jsonrepair;
+try {
+  jsonrepair = require('jsonrepair').jsonrepair;
+} catch (e) {
+  jsonrepair = null;
+}
 
 /**
  * List of high-speed multimodal models for automatic failover / fallback
@@ -27,11 +33,12 @@ function getKeyPool(providedKey) {
 }
 
 /**
- * Clean and parse JSON response from Gemini
+ * Clean, repair, and parse JSON response from Gemini
  */
 function cleanAndParseJSON(rawText) {
   if (!rawText) return null;
   let text = rawText.trim();
+
   // Strip markdown code fences if present
   if (text.startsWith('```json')) {
     text = text.substring(7);
@@ -43,32 +50,69 @@ function cleanAndParseJSON(rawText) {
   }
   text = text.trim();
 
+  // 1. Try direct standard parse
   try {
     return JSON.parse(text);
   } catch (err) {
-    const firstBrace = text.indexOf('{');
-    const lastBrace = text.lastIndexOf('}');
-    if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-      try {
-        return JSON.parse(text.substring(firstBrace, lastBrace + 1));
-      } catch (e) {
-        // continue
-      }
-    }
-
-    const firstSquare = text.indexOf('[');
-    const lastSquare = text.lastIndexOf(']');
-    if (firstSquare !== -1 && lastSquare !== -1 && lastSquare > firstSquare) {
-      try {
-        return JSON.parse(text.substring(firstSquare, lastSquare + 1));
-      } catch (e) {
-        // continue
-      }
-    }
-
-    console.error('Failed to parse JSON from Gemini response. Raw output:', text);
-    throw new Error('AI returned an invalid JSON structure: ' + err.message);
+    // Continue to regex cleaning and repair
   }
+
+  // 2. Fix dangling quotes immediately after numbers (e.g. "marks": 6" -> "marks": 6)
+  text = text.replace(/:\s*(\d+(?:\.\d+)?)"(?=\s*[,}\]])/g, ': $1');
+
+  // 3. Fix trailing commas before } or ]
+  text = text.replace(/,\s*([}\]])/g, '$1');
+
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    // Continue
+  }
+
+  // 4. Try jsonrepair on the whole text
+  if (jsonrepair) {
+    try {
+      const repaired = jsonrepair(text);
+      return JSON.parse(repaired);
+    } catch (e) {
+      // Continue
+    }
+  }
+
+  // 5. Extract substring between first { and last }
+  const firstBrace = text.indexOf('{');
+  const lastBrace = text.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+    const sub = text.substring(firstBrace, lastBrace + 1);
+    try {
+      return JSON.parse(sub);
+    } catch (e) {
+      if (jsonrepair) {
+        try {
+          return JSON.parse(jsonrepair(sub));
+        } catch (e2) {}
+      }
+    }
+  }
+
+  // 6. Extract substring between first [ and last ]
+  const firstSquare = text.indexOf('[');
+  const lastSquare = text.lastIndexOf(']');
+  if (firstSquare !== -1 && lastSquare !== -1 && lastSquare > firstSquare) {
+    const sub = text.substring(firstSquare, lastSquare + 1);
+    try {
+      return JSON.parse(sub);
+    } catch (e) {
+      if (jsonrepair) {
+        try {
+          return JSON.parse(jsonrepair(sub));
+        } catch (e2) {}
+      }
+    }
+  }
+
+  console.error('Failed to parse JSON from Gemini response. Raw output:', text);
+  throw new Error('AI returned an invalid JSON structure: Expected valid JSON object');
 }
 
 /**
