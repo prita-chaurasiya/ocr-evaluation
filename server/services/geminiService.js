@@ -501,8 +501,6 @@ Return ONLY a JSON object with this exact schema:
  * Step 3 (Bulk): Evaluate all questions and answers
  */
 async function evaluateAllAnswers({ questions = [], answers = [], apiKey, modelName }) {
-  const evaluations = [];
-
   const getBaseNum = (val) => {
     if (!val) return '';
     const m = String(val).match(/\d+/);
