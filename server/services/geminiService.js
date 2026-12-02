@@ -1,9 +1,50 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
 let jsonrepair;
 try {
   jsonrepair = require('jsonrepair').jsonrepair;
 } catch (e) {
   jsonrepair = null;
+}
+
+const CACHE_DIR = path.join(__dirname, '..', 'cache');
+if (!fs.existsSync(CACHE_DIR)) {
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+}
+
+function computeHash(parts) {
+  const hash = crypto.createHash('sha256');
+  for (const p of parts) {
+    if (p === null || p === undefined) continue;
+    if (Buffer.isBuffer(p)) {
+      hash.update(p);
+    } else if (typeof p === 'string') {
+      hash.update(p);
+    } else {
+      hash.update(JSON.stringify(p));
+    }
+  }
+  return hash.digest('hex');
+}
+
+function getCached(namespace, key) {
+  try {
+    const file = path.join(CACHE_DIR, `${namespace}_${key}.json`);
+    if (fs.existsSync(file)) {
+      return JSON.parse(fs.readFileSync(file, 'utf8'));
+    }
+  } catch (e) {}
+  return null;
+}
+
+function setCached(namespace, key, data) {
+  try {
+    const file = path.join(CACHE_DIR, `${namespace}_${key}.json`);
+    fs.writeFileSync(file, JSON.stringify(data));
+  } catch (e) {}
 }
 
 /**
@@ -145,7 +186,7 @@ async function generateWithFallback({ apiKey, requestedModel, contents, response
         const model = genAI.getGenerativeModel({
           model: m,
           generationConfig: {
-            temperature: 0.2,
+            temperature: 0,
             responseMimeType,
           },
         });
@@ -246,6 +287,13 @@ Return ONLY a JSON object with this exact schema:
 }
 `;
 
+  const cacheKey = computeHash(['v1', fileBuffer, answerKeyBuffer, textInput]);
+  const cached = getCached('qp', cacheKey);
+  if (cached) {
+    console.log('⚡ Returning cached Question Paper extraction');
+    return cached;
+  }
+
   const contents = [];
   if (fileBuffer) {
     contents.push({ text: "DOCUMENT 1: Official Examination Question Paper (PDF/Image):" });
@@ -302,7 +350,40 @@ Return ONLY a JSON object with this exact schema:
       notes: q.notes || null,
     }));
 
+    // Deterministically merge split internal-choice ("OR") questions (e.g. 4A & 4B -> 4)
+    // so total marks are never inflated beyond the paper's actual total.
+    const mergedQuestions = [];
+    const seenBase = new Map();
+
+    for (const q of parsed.questions) {
+      const numStr = String(q.questionNumber || '').trim();
+      const baseMatch = numStr.match(/^(?:Q\.?\s*)?(\d+)\s*[A-Za-z]?$/i);
+      const baseKey = baseMatch ? baseMatch[1] : null;
+
+      if (baseKey && seenBase.has(baseKey)) {
+        const existing = seenBase.get(baseKey);
+        existing.questionNumber = baseKey;
+        existing.questionText = `${existing.questionText}\n\nOR\n\n${q.questionText}`.trim();
+        if (q.referenceAnswer) {
+          existing.referenceAnswer = existing.referenceAnswer
+            ? `${existing.referenceAnswer}\n\nOR\n\n${q.referenceAnswer}`
+            : q.referenceAnswer;
+        }
+        if (q.markingCriteria && !existing.markingCriteria) {
+          existing.markingCriteria = q.markingCriteria;
+        }
+        if (Array.isArray(q.subQuestions) && q.subQuestions.length > 0) {
+          existing.subQuestions = [...existing.subQuestions, ...q.subQuestions];
+        }
+      } else {
+        if (baseKey) seenBase.set(baseKey, q);
+        mergedQuestions.push(q);
+      }
+    }
+    parsed.questions = mergedQuestions;
+
     parsed.hasAnswerKey = Boolean(answerKeyBuffer);
+    setCached('qp', cacheKey, parsed);
 
     return parsed;
   } catch (err) {
@@ -364,6 +445,13 @@ Return ONLY a JSON object with this exact schema:
   "generalObservation": string
 }
 `;
+
+  const cacheKey = computeHash(['v1', fileBuffer, questionsContext]);
+  const cached = getCached('ocr', cacheKey);
+  if (cached) {
+    console.log('⚡ Returning cached Handwritten OCR extraction');
+    return cached;
+  }
 
   const contents = [
     bufferToGenerativePart(fileBuffer, mimeType),
@@ -455,6 +543,7 @@ Return ONLY a JSON object with this exact schema:
       }
     }
 
+    setCached('ocr', cacheKey, parsed);
     return parsed;
   } catch (err) {
     console.error('Error in extractHandwrittenAnswers:', err);
@@ -467,6 +556,21 @@ Return ONLY a JSON object with this exact schema:
  * Proportional grading for ANY question weight (0.5 to 20+ marks) across all subjects
  */
 async function evaluateSingleAnswer({ question, studentAnswer, markingCriteria, referenceAnswer, maxMarks, apiKey, modelName }) {
+  const evalCacheKey = computeHash([
+    'v1',
+    question.questionNumber,
+    question.questionText,
+    studentAnswer || '',
+    markingCriteria || '',
+    referenceAnswer || '',
+    maxMarks,
+  ]);
+  const cachedEval = getCached('eval', evalCacheKey);
+  if (cachedEval) {
+    console.log(`⚡ Returning cached evaluation for Q${question.questionNumber}`);
+    return cachedEval;
+  }
+
   const prompt = `
 You are a Universal Senior Academic Examiner.
 Evaluate the student's answer for the following question strictly based on conceptual accuracy, subject matter depth, and fair academic standards.
@@ -534,6 +638,7 @@ Return ONLY a JSON object with this exact schema:
     parsed.wordCount = parsed.wordCount || words;
     parsed.maxMarks = maxMarks;
 
+    setCached('eval', evalCacheKey, parsed);
     return parsed;
   } catch (err) {
     console.error(`Error in evaluateSingleAnswer for Q${question.questionNumber}:`, err);

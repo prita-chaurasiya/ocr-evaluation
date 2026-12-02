@@ -8,6 +8,7 @@ import HandwrittenOcrView from './components/HandwrittenOcrView';
 import EvaluationView from './components/EvaluationView';
 import ResultDashboard from './components/ResultDashboard';
 import SarvamParseModal from './components/SarvamParseModal';
+import SarvamBenchmarkPage from './components/SarvamBenchmarkPage';
 
 import {
   sampleStudent,
@@ -39,6 +40,7 @@ export default function App() {
   const [hasBackendKey, setHasBackendKey] = useState(false);
   const [isKeyModalOpen, setIsKeyModalOpen] = useState(false);
   const [isSarvamModalOpen, setIsSarvamModalOpen] = useState(false);
+  const [showSarvamBenchmark, setShowSarvamBenchmark] = useState(false);
 
   // Student & Exam information
   const [student, setStudent] = useState({
@@ -371,7 +373,7 @@ export default function App() {
         apiKey={apiKey}
         hasBackendKey={hasBackendKey}
         onOpenKeyModal={() => setIsKeyModalOpen(true)}
-        onOpenSarvamModal={() => setIsSarvamModalOpen(true)}
+        onOpenSarvamModal={() => setShowSarvamBenchmark(true)}
         onLoadSample={handleLoadSample}
         onReset={handleReset}
         currentStep={currentStep}
@@ -381,7 +383,10 @@ export default function App() {
       />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      {showSarvamBenchmark ? (
+        <SarvamBenchmarkPage onBack={() => setShowSarvamBenchmark(false)} />
+      ) : (
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Global Error Banner */}
         {globalError && (
           <div className="mb-6 p-4 bg-rose-50 border border-rose-200 rounded-2xl flex items-start justify-between gap-3 text-rose-800 text-xs shadow-xs">
@@ -575,7 +580,8 @@ export default function App() {
             onGoToStep={(step) => setCurrentStep(step)}
           />
         )}
-      </main>
+        </main>
+      )}
 
       {/* Global Processing Modal / Overlay */}
       {isProcessing && (

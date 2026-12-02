@@ -21,6 +21,12 @@ const {
   parseDocumentWaitUntilComplete,
 } = require('./services/sarvamService');
 
+const {
+  extractQuestionsFromSarvamPages,
+  extractAnswersFromSarvamPages,
+  evaluateSarvamAnswers,
+} = require('./services/sarvamBenchmarkService');
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -500,6 +506,105 @@ app.get('/api/sarvam/job/:jobId/results', async (req, res) => {
       success: false,
       message: err.message || 'Failed to fetch Sarvam job results',
     });
+  }
+});
+
+// Isolated Sarvam Vision OCR Benchmark: Question Paper + Handwritten Answer Sheet
+const sarvamBenchmarkUpload = upload.fields([
+  { name: 'questionPaper', maxCount: 1 },
+  { name: 'answerSheet', maxCount: 1 },
+]);
+
+app.post('/api/sarvam/benchmark', (req, res, next) => {
+  sarvamBenchmarkUpload(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ success: false, message: err.message });
+    }
+    next();
+  });
+}, async (req, res) => {
+  try {
+    const apiKey = getSarvamApiKey(req);
+    const qpFile = req.files?.['questionPaper']?.[0];
+    const asFile = req.files?.['answerSheet']?.[0];
+
+    if (!qpFile || !asFile) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please upload both Question Paper PDF and Student Answer Sheet PDF.',
+      });
+    }
+
+    const language = req.body.language || 'en-IN';
+    let referenceMap = {};
+    if (req.body.referenceAnswers) {
+      try {
+        referenceMap = typeof req.body.referenceAnswers === 'string'
+          ? JSON.parse(req.body.referenceAnswers)
+          : req.body.referenceAnswers;
+      } catch (e) {
+        referenceMap = {};
+      }
+    }
+
+    const qpBuffer = fs.readFileSync(qpFile.path);
+    const asBuffer = fs.readFileSync(asFile.path);
+
+    // Run Sarvam Document Parse on both PDFs independently
+    const [qpParse, asParse] = await Promise.all([
+      parseDocumentWaitUntilComplete({
+        fileBuffer: qpBuffer,
+        filename: qpFile.originalname,
+        language,
+        contentType: 'mixed',
+        apiKey,
+        pollIntervalMs: 2000,
+        maxWaitMs: 240000,
+      }),
+      parseDocumentWaitUntilComplete({
+        fileBuffer: asBuffer,
+        filename: asFile.originalname,
+        language,
+        contentType: 'handwritten',
+        apiKey,
+        pollIntervalMs: 2000,
+        maxWaitMs: 240000,
+      }),
+    ]);
+
+    const questions = extractQuestionsFromSarvamPages(qpParse.pages || []);
+    const answers = extractAnswersFromSarvamPages(asParse.pages || [], questions);
+    const evaluations = evaluateSarvamAnswers(questions, answers, referenceMap);
+
+    res.json({
+      success: true,
+      data: {
+        questionPaperJobId: qpParse.jobId,
+        answerSheetJobId: asParse.jobId,
+        questionPaperRawPages: qpParse.pages || [],
+        answerSheetRawPages: asParse.pages || [],
+        questions,
+        answers,
+        evaluations,
+      },
+    });
+  } catch (err) {
+    console.error('❌ Error in /api/sarvam/benchmark:', err);
+    res.status(500).json({
+      success: false,
+      message: err.message || 'Failed to run Sarvam Vision OCR Benchmark',
+    });
+  }
+});
+
+// Re-evaluate Sarvam answers when teacher edits text or adds reference answers
+app.post('/api/sarvam/re-evaluate', (req, res) => {
+  try {
+    const { questions = [], answers = [], referenceMap = {} } = req.body;
+    const evaluations = evaluateSarvamAnswers(questions, answers, referenceMap);
+    res.json({ success: true, evaluations });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
   }
 });
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { parseSubAnswers, splitReadableLines } from '../utils/answerFormatter';
 import {
   Award,
   CheckCircle2,
@@ -227,8 +228,28 @@ export default function EvaluationView({
                         {item.wordCount || 0} words
                       </span>
                     </div>
-                    <div className="p-3 bg-white rounded-md border border-slate-200/80 flex-1 text-xs text-slate-800 leading-relaxed font-sans min-h-[80px]">
-                      {item.studentAnswer || (
+                    <div className="p-3 bg-white rounded-md border border-slate-200/80 flex-1 text-xs text-slate-800 leading-relaxed font-sans min-h-[80px] space-y-2.5">
+                      {item.studentAnswer ? (
+                        parseSubAnswers(item.studentAnswer, item.questionNumber).map((sub, sIdx) => {
+                          const lines = splitReadableLines(sub.content);
+                          return (
+                            <div key={sIdx} className="p-2.5 rounded-md bg-slate-50/80 border border-slate-200/70 space-y-1">
+                              <span className="inline-block px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200/60 text-[10px] font-bold">
+                                {sub.label}
+                              </span>
+                              {lines.length > 1 ? (
+                                <ul className="list-disc pl-4 space-y-0.5 text-slate-800">
+                                  {lines.map((ln, lIdx) => (
+                                    <li key={lIdx}>{ln}</li>
+                                  ))}
+                                </ul>
+                              ) : (
+                                <p className="text-slate-800">{sub.content}</p>
+                              )}
+                            </div>
+                          );
+                        })
+                      ) : (
                         <span className="text-slate-400 italic">No answer provided by student.</span>
                       )}
                     </div>

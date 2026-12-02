@@ -31,29 +31,32 @@ export default function Navbar({
   const isConfigured = Boolean(apiKey || hasBackendKey);
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-slate-200/80 shadow-2xs">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 gap-4">
+        <div className="flex items-center justify-between h-16 gap-4">
           {/* Brand Logo & Academic Context */}
           <div
-            className="flex items-center gap-3 cursor-pointer select-none flex-shrink-0"
+            className="flex items-center gap-3 cursor-pointer select-none flex-shrink-0 group"
             onClick={() => setCurrentStep(1)}
           >
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm shadow-2xs">
-              <FileCheck className="w-4 h-4 text-blue-400" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white flex items-center justify-center font-bold text-sm shadow-sm ring-1 ring-slate-900/10 group-hover:scale-105 transition-transform duration-150">
+              <FileCheck className="w-4.5 h-4.5 text-blue-300" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-sm tracking-tight text-slate-900">ExaminAI</span>
-                <span className="text-[10px] font-medium tracking-wide uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                <span className="font-bold text-sm sm:text-base tracking-tight text-slate-900">ExaminAI</span>
+                <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">
                   Assessment
                 </span>
               </div>
+              <p className="text-[10px] text-slate-400 hidden lg:block leading-none mt-0.5">
+                AI-Powered Exam Evaluation
+              </p>
             </div>
           </div>
 
           {/* Stepper (Institutional Pipeline Design) */}
-          <nav className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-1 px-1 max-w-full scrollbar-none">
+          <nav className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-1.5 px-2 rounded-xl bg-slate-50/80 border border-slate-200/70 max-w-full scrollbar-none">
             {steps.map((s, idx) => {
               const isActive = currentStep === s.num;
               const isPast = currentStep > s.num;
@@ -63,31 +66,35 @@ export default function Navbar({
                   <button
                     type="button"
                     onClick={() => setCurrentStep(s.num)}
-                    className={`group flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                    className={`group flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 cursor-pointer ${
                       isActive
-                        ? 'bg-slate-900 text-white shadow-2xs'
+                        ? 'bg-slate-900 text-white shadow-xs ring-1 ring-slate-900/10'
                         : isPast
-                        ? 'text-slate-700 hover:bg-slate-100/80'
-                        : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
+                        ? 'text-slate-700 hover:bg-white hover:shadow-2xs'
+                        : 'text-slate-400 hover:text-slate-600 hover:bg-white/60'
                     }`}
                     title={`Step ${s.num}: ${s.label}`}
                   >
                     <span
-                      className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-semibold transition-colors ${
+                      className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold transition-colors ${
                         isActive
-                          ? 'bg-blue-500 text-white'
+                          ? 'bg-blue-600 text-white'
                           : isPast
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-slate-100 text-slate-500 group-hover:bg-slate-200'
+                          ? 'bg-emerald-100 text-emerald-700 border border-emerald-200/80'
+                          : 'bg-slate-200/70 text-slate-500 group-hover:bg-slate-200'
                       }`}
                     >
-                      {isPast ? <Check className="w-2.5 h-2.5 stroke-[3]" /> : s.num}
+                      {isPast ? <Check className="w-3 h-3 stroke-[2.5]" /> : s.num}
                     </span>
                     <span className="hidden sm:inline tracking-tight">{s.label}</span>
                   </button>
 
                   {idx < steps.length - 1 && (
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 flex-shrink-0 hidden md:block" />
+                    <div
+                      className={`h-[1.5px] w-3 sm:w-4 flex-shrink-0 hidden md:block transition-colors ${
+                        isPast ? 'bg-emerald-300' : 'bg-slate-200'
+                      }`}
+                    />
                   )}
                 </React.Fragment>
               );

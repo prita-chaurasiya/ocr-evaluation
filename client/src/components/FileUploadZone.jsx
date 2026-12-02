@@ -111,134 +111,143 @@ export default function FileUploadZone({
         className="hidden"
       />
 
-      {/* Upload Zone / Active File Card */}
-      {!file ? (
+      {/* Two-Column Upload & File Details Layout */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+        {/* Left Column: Drag-and-Drop Zone */}
         <div
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           onClick={() => inputRef.current?.click()}
-          className={`border border-dashed rounded-lg p-5 text-center cursor-pointer transition-colors flex flex-col items-center justify-center min-h-[140px] ${
+          className={`border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-all duration-150 flex flex-col items-center justify-center min-h-[168px] ${
             isDragging
-              ? 'border-blue-600 bg-blue-50/40'
-              : 'border-slate-300 hover:border-slate-400 hover:bg-slate-50/60 bg-slate-50/30'
+              ? 'border-blue-600 bg-blue-50/60 scale-[0.99]'
+              : 'border-slate-200 hover:border-blue-400 hover:bg-blue-50/25 bg-slate-50/40'
           }`}
         >
-          <div className="w-9 h-9 rounded-lg bg-white border border-slate-200/80 shadow-2xs flex items-center justify-center text-slate-600 mb-2.5">
-            <UploadCloud className="w-4 h-4 text-slate-700" />
+          <div className="w-11 h-11 rounded-xl bg-white border border-blue-100 shadow-xs flex items-center justify-center text-blue-600 mb-3">
+            <UploadCloud className="w-5 h-5" />
           </div>
-          <p className="text-xs font-medium text-slate-800">
-            Click to upload document or drag & drop
+          <p className="text-xs sm:text-sm font-semibold text-slate-800">
+            Drop your file here
           </p>
-          <p className="text-[11px] text-slate-400 mt-0.5">Supports PDF or High-Res Image (up to 50MB)</p>
+          <p className="text-[11px] text-slate-400 mt-0.5 mb-3">
+            PDF or High-Res Image (up to 50MB)
+          </p>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200/80 transition-colors">
+            Browse Files
+          </span>
         </div>
-      ) : (
-        <div className="space-y-3">
-          {/* File Information Card */}
-          <div className="border border-slate-200 rounded-lg p-3 bg-slate-50/50 flex items-center justify-between">
-            <div className="flex items-center gap-2.5 overflow-hidden pr-2">
-              <div className="w-8 h-8 rounded bg-white border border-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0 text-[10px] font-bold uppercase tracking-wider">
-                {isPdf ? 'PDF' : 'IMG'}
+
+        {/* Right Column: Uploaded File Details & Status */}
+        <div className="rounded-xl border border-slate-200/90 bg-slate-50/40 p-4 flex flex-col justify-between min-h-[168px]">
+          {!file ? (
+            <div className="h-full flex flex-col items-center justify-center text-center py-4">
+              <div className="w-9 h-9 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center text-slate-400 mb-2">
+                <FileText className="w-4 h-4" />
               </div>
-              <div className="overflow-hidden">
-                <p className="text-xs font-medium text-slate-900 truncate" title={file.name}>
-                  {file.name}
-                </p>
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
-                  <span>{formatFileSize(file.size)}</span>
-                  <span>•</span>
-                  <span>{file.type || (isPdf ? 'PDF Document' : 'Image')}</span>
+              <p className="text-xs font-medium text-slate-600">No file attached yet</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">
+                Selected file details and preview will appear here
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3 flex-1 flex flex-col justify-between">
+              {/* File Information Card */}
+              <div className="border border-slate-200/90 rounded-xl p-3 bg-white flex items-center justify-between shadow-2xs">
+                <div className="flex items-center gap-3 overflow-hidden pr-2">
+                  <div className="w-9 h-9 rounded-lg bg-blue-50 border border-blue-200/80 text-blue-700 flex items-center justify-center flex-shrink-0 text-[10px] font-bold uppercase tracking-wider">
+                    {isPdf ? 'PDF' : 'IMG'}
+                  </div>
+                  <div className="overflow-hidden">
+                    <p className="text-xs font-semibold text-slate-900 truncate" title={file.name}>
+                      {file.name}
+                    </p>
+                    <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
+                      <span>{formatFileSize(file.size)}</span>
+                      <span>•</span>
+                      <span className="truncate">{file.type || (isPdf ? 'PDF Document' : 'Image')}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick Action Tools */}
+                <div className="flex items-center gap-1 flex-shrink-0">
+                  {previewUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setShowPreviewModal(true)}
+                      className="p-1.5 rounded-lg text-slate-500 hover:text-blue-700 hover:bg-blue-50 border border-transparent hover:border-blue-200 transition-colors cursor-pointer"
+                      title="Preview Document"
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => inputRef.current?.click()}
+                    className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-colors cursor-pointer"
+                    title="Replace File"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onFileRemove}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition-colors cursor-pointer"
+                    title="Remove File"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
-            </div>
 
-            {/* Quick Action Tools */}
-            <div className="flex items-center gap-1 flex-shrink-0">
+              {/* Progress Bar (if uploading) */}
+              {progress > 0 && progress < 100 && (
+                <div className="space-y-1">
+                  <div className="flex justify-between text-[10px] font-medium text-slate-500">
+                    <span>Uploading...</span>
+                    <span>{progress}%</span>
+                  </div>
+                  <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                    <div
+                      className="bg-blue-600 h-1.5 rounded-full transition-all duration-200"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Status Message */}
+              {statusMessage && (
+                <p
+                  className={`text-xs font-medium ${
+                    status === 'error'
+                      ? 'text-rose-600'
+                      : status === 'done'
+                      ? 'text-emerald-700'
+                      : 'text-slate-600'
+                  }`}
+                >
+                  {statusMessage}
+                </p>
+              )}
+
+              {/* Preview Button if available */}
               {previewUrl && (
                 <button
                   type="button"
                   onClick={() => setShowPreviewModal(true)}
-                  className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-white border border-transparent hover:border-slate-200 transition-colors cursor-pointer"
-                  title="Preview Document"
+                  className="w-full py-2 px-3 rounded-lg bg-white hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Eye className="w-3.5 h-3.5" />
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>{isPdf ? 'Preview Attached PDF Document' : 'Preview Attached Image'}</span>
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => inputRef.current?.click()}
-                className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-white border border-transparent hover:border-slate-200 transition-colors cursor-pointer"
-                title="Replace File"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={onFileRemove}
-                className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-white border border-transparent hover:border-slate-200 transition-colors cursor-pointer"
-                title="Remove File"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Progress Bar (if uploading) */}
-          {progress > 0 && progress < 100 && (
-            <div className="space-y-1">
-              <div className="flex justify-between text-[10px] text-slate-500">
-                <span>Uploading...</span>
-                <span>{progress}%</span>
-              </div>
-              <div className="w-full bg-slate-200 rounded-full h-1 overflow-hidden">
-                <div
-                  className="bg-slate-900 h-1 rounded-full transition-all duration-200"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Status Message */}
-          {statusMessage && (
-            <p
-              className={`text-xs ${
-                status === 'error'
-                  ? 'text-rose-600'
-                  : status === 'done'
-                  ? 'text-emerald-700'
-                  : 'text-slate-500'
-              }`}
-            >
-              {statusMessage}
-            </p>
-          )}
-
-          {/* Document Preview Trigger Banner */}
-          {previewUrl && (
-            <div
-              onClick={() => setShowPreviewModal(true)}
-              className="group rounded-lg border border-slate-200 overflow-hidden bg-slate-100 h-20 cursor-pointer flex items-center justify-center relative"
-            >
-              {isImage ? (
-                <img
-                  src={previewUrl}
-                  alt="Preview thumbnail"
-                  className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-200"
-                />
-              ) : (
-                <div className="flex items-center gap-2 text-slate-600 text-xs font-medium">
-                  <FileText className="w-4 h-4 text-slate-500" />
-                  <span>Preview Attached PDF Document</span>
-                </div>
-              )}
-              <div className="absolute inset-0 bg-slate-900/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium gap-1.5">
-                <Maximize2 className="w-3.5 h-3.5" /> Fullscreen Preview
-              </div>
             </div>
           )}
         </div>
-      )}
+      </div>
 
       {/* Preview Modal */}
       {showPreviewModal && previewUrl && (
