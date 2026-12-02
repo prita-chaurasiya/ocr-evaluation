@@ -608,6 +608,145 @@ app.post('/api/sarvam/re-evaluate', (req, res) => {
   }
 });
 
+// Isolated OpenAI Vision OCR Test (Responses API)
+const openAiTestUpload = upload.fields([
+  { name: 'questionPaper', maxCount: 1 },
+  { name: 'answerSheet', maxCount: 1 },
+]);
+
+app.post('/api/openai/vision-test', (req, res, next) => {
+  openAiTestUpload(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ success: false, message: err.message });
+    }
+    next();
+  });
+}, async (req, res) => {
+  try {
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey || apiKey === 'your_openai_api_key_here') {
+      return res.status(400).json({
+        success: false,
+        message: 'OPENAI_API_KEY is not configured in server/.env.',
+      });
+    }
+
+    const qpFile = req.files?.['questionPaper']?.[0];
+    const asFile = req.files?.['answerSheet']?.[0];
+    if (!qpFile || !asFile) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please upload both Question Paper PDF and Student Answer Sheet PDF.',
+      });
+    }
+
+    const model = req.body.model || process.env.OPENAI_MODEL || 'gpt-4.1-mini';
+    const qpBase64 = fs.readFileSync(qpFile.path).toString('base64');
+    const asBase64 = fs.readFileSync(asFile.path).toString('base64');
+
+    const prompt = `
+You are an academic handwriting OCR engine.
+You are given:
+1. The Question Paper PDF (for question numbers and context only).
+2. The Student's Handwritten Answer Sheet PDF.
+
+STRICT RULES:
+- Extract ONLY the handwritten student answers; ignore printed questions, headers, and instructions.
+- Match each extracted answer with its corresponding question number from the Question Paper.
+- If any handwriting is smudged or unclear, flag it with [unclear: ...] instead of guessing.
+- Do NOT assign or calculate any marks. This is an OCR-only extraction test.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "answers": [
+    {
+      "questionNumber": "string",
+      "extractedAnswer": "string",
+      "matchingStatus": "matched" | "partial_match" | "unmatched",
+      "confidence": "high" | "medium" | "low",
+      "uncertaintyNotes": "string | null"
+    }
+  ]
+}
+`;
+
+    const startTime = Date.now();
+    const response = await fetch('https://api.openai.com/v1/responses', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0,
+        input: [
+          {
+            role: 'user',
+            content: [
+              { type: 'input_text', text: prompt },
+              {
+                type: 'input_file',
+                filename: qpFile.originalname,
+                file_data: `data:${qpFile.mimetype || 'application/pdf'};base64,${qpBase64}`,
+              },
+              {
+                type: 'input_file',
+                filename: asFile.originalname,
+                file_data: `data:${asFile.mimetype || 'application/pdf'};base64,${asBase64}`,
+              },
+            ],
+          },
+        ],
+        text: { format: { type: 'json_object' } },
+      }),
+    });
+
+    const elapsedSec = Number(((Date.now() - startTime) / 1000).toFixed(2));
+    const data = await response.json();
+
+    if (!response.ok) {
+      const errMsg = data?.error?.message || `OpenAI API Error (${response.status})`;
+      return res.status(response.status).json({ success: false, message: errMsg });
+    }
+
+    const rawText =
+      data.output_text ||
+      data.output?.flatMap((o) => o.content || []).find((c) => c.type === 'output_text')?.text ||
+      '{}';
+    const parsed = JSON.parse(rawText);
+
+    const pricing = {
+      'gpt-4.1-mini': { input: 0.40, output: 1.60 },
+      'gpt-4.1': { input: 2.00, output: 8.00 },
+      'gpt-4o-mini': { input: 0.15, output: 0.60 },
+      'gpt-4o': { input: 2.50, output: 10.00 },
+    }[model] || { input: 0.40, output: 1.60 };
+
+    const inputTokens = data.usage?.input_tokens || 0;
+    const outputTokens = data.usage?.output_tokens || 0;
+    const estimatedUsd = `$${((inputTokens / 1_000_000) * pricing.input + (outputTokens / 1_000_000) * pricing.output).toFixed(6)}`;
+
+    res.json({
+      success: true,
+      data: {
+        model,
+        elapsedSec,
+        usage: {
+          inputTokens,
+          outputTokens,
+          totalTokens: data.usage?.total_tokens || inputTokens + outputTokens,
+          estimatedUsd,
+        },
+        answers: parsed.answers || [],
+      },
+    });
+  } catch (err) {
+    console.error('❌ Error in /api/openai/vision-test:', err);
+    res.status(500).json({ success: false, message: err.message || 'OpenAI Vision test failed' });
+  }
+});
+
 // Delete uploaded file
 app.post('/api/delete-upload', (req, res) => {
   const { filename } = req.body;

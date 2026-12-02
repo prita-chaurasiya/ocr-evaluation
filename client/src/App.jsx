@@ -9,6 +9,7 @@ import EvaluationView from './components/EvaluationView';
 import ResultDashboard from './components/ResultDashboard';
 import SarvamParseModal from './components/SarvamParseModal';
 import SarvamBenchmarkPage from './components/SarvamBenchmarkPage';
+import OpenAiVisionPage from './components/OpenAiVisionPage';
 
 import {
   sampleStudent,
@@ -41,6 +42,8 @@ export default function App() {
   const [isKeyModalOpen, setIsKeyModalOpen] = useState(false);
   const [isSarvamModalOpen, setIsSarvamModalOpen] = useState(false);
   const [showSarvamBenchmark, setShowSarvamBenchmark] = useState(false);
+  const [showOpenAiTest, setShowOpenAiTest] = useState(false);
+  const [step5View, setStep5View] = useState('evaluation'); // 'evaluation' | 'results'
 
   // Student & Exam information
   const [student, setStudent] = useState({
@@ -231,7 +234,7 @@ export default function App() {
         setAkStatus('done');
         setAkMessage('Official reference answers populated from Answer Key.');
       }
-      setCurrentStep(2);
+      setCurrentStep(3);
     } catch (err) {
       console.error(err);
       setQpStatus('error');
@@ -298,14 +301,14 @@ export default function App() {
 
       setAsStatus('done');
       setAsMessage(`Extracted ${extracted.answers?.length || 0} handwritten answers.`);
-      setCurrentStep(3);
+      setCurrentStep(4);
     } catch (err) {
       console.error(err);
       setAsStatus('error');
       setAsMessage(err.message);
       setGlobalError(err.message);
-      // Even on OCR error, allow moving to Step 3 so the teacher can input text manually
-      setCurrentStep(3);
+      // Even on OCR error, allow moving to Step 4 so the teacher can input text manually
+      setCurrentStep(4);
     } finally {
       setIsProcessing(false);
       setProcessingStatusText('');
@@ -356,7 +359,8 @@ export default function App() {
       }
 
       setEvaluations(data.evaluations || []);
-      setCurrentStep(4);
+      setStep5View('evaluation');
+      setCurrentStep(5);
     } catch (err) {
       console.error(err);
       setGlobalError('Evaluation error: ' + err.message);
@@ -373,7 +377,14 @@ export default function App() {
         apiKey={apiKey}
         hasBackendKey={hasBackendKey}
         onOpenKeyModal={() => setIsKeyModalOpen(true)}
-        onOpenSarvamModal={() => setShowSarvamBenchmark(true)}
+        onOpenSarvamModal={() => {
+          setShowOpenAiTest(false);
+          setShowSarvamBenchmark(true);
+        }}
+        onOpenOpenAiModal={() => {
+          setShowSarvamBenchmark(false);
+          setShowOpenAiTest(true);
+        }}
         onLoadSample={handleLoadSample}
         onReset={handleReset}
         currentStep={currentStep}
@@ -383,7 +394,9 @@ export default function App() {
       />
 
       {/* Main Container */}
-      {showSarvamBenchmark ? (
+      {showOpenAiTest ? (
+        <OpenAiVisionPage onBack={() => setShowOpenAiTest(false)} />
+      ) : showSarvamBenchmark ? (
         <SarvamBenchmarkPage onBack={() => setShowSarvamBenchmark(false)} />
       ) : (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -406,10 +419,30 @@ export default function App() {
           </div>
         )}
 
-        {/* STEP 1: Upload & Student Details */}
+        {/* STEP 1: Student & Exam Details */}
         {currentStep === 1 && (
-          <div className="space-y-6">
+          <div className="space-y-6 animate-in fade-in duration-200">
             <StudentInfoForm student={student} onChange={setStudent} />
+
+            <div className="flex flex-col sm:flex-row items-center justify-between p-5 sm:px-6 bg-white rounded-2xl border border-slate-200/90 shadow-xs gap-4">
+              <p className="text-sm text-slate-600">
+                Enter student and examination details, then continue to upload documents.
+              </p>
+              <button
+                type="button"
+                onClick={() => setCurrentStep(2)}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm cursor-pointer"
+              >
+                <span>Continue to Document Upload</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* STEP 2: Document Upload */}
+        {currentStep === 2 && (
+          <div className="space-y-6 animate-in fade-in duration-200">
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Left Column: 1. Question Paper & Teacher's Model Answer Key right underneath */}
@@ -501,53 +534,61 @@ export default function App() {
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={handleExtractQuestions}
-                disabled={!questionPaperFile || isProcessing}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-all shadow-md shadow-blue-500/20"
-              >
-                {isProcessing ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Extracting Questions...</span>
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="w-4 h-4 text-blue-200" />
-                    <span>Extract Questions with Gemini</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
+              <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+                <button
+                  type="button"
+                  onClick={() => setCurrentStep(1)}
+                  className="px-4 py-3 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+                >
+                  ← Back
+                </button>
+                <button
+                  type="button"
+                  onClick={handleExtractQuestions}
+                  disabled={!questionPaperFile || isProcessing}
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-all shadow-md shadow-blue-500/20 cursor-pointer"
+                >
+                  {isProcessing ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Extracting Questions...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4 text-blue-200" />
+                      <span>Extract Questions with Gemini</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         )}
 
-        {/* STEP 2: Extracted Questions Review */}
-        {currentStep === 2 && (
+        {/* STEP 3: Extracted Questions Review */}
+        {currentStep === 3 && (
           <ExtractedQuestionsView
             questions={questions}
             hasAnswerSheet={Boolean(answerSheetFile)}
             onChangeQuestions={setQuestions}
             onProceedToOcr={() => {
               if (handwrittenAnswers.length > 0) {
-                // If answers already extracted, move directly to review
-                setCurrentStep(3);
+                setCurrentStep(4);
               } else if (answerSheetFile) {
                 handleExtractAnswers();
               } else {
-                setCurrentStep(3);
+                setCurrentStep(4);
               }
             }}
-            onSkipToOcrView={() => setCurrentStep(3)}
+            onSkipToOcrView={() => setCurrentStep(4)}
             onExtractQuestionsAgain={handleExtractQuestions}
             loading={isProcessing}
           />
         )}
 
-        {/* STEP 3: Handwritten OCR Review */}
-        {currentStep === 3 && (
+        {/* STEP 4: Handwritten OCR Review */}
+        {currentStep === 4 && (
           <HandwrittenOcrView
             questions={questions}
             answers={handwrittenAnswers}
@@ -560,25 +601,51 @@ export default function App() {
           />
         )}
 
-        {/* STEP 4: AI Evaluation Cards */}
-        {currentStep === 4 && (
-          <EvaluationView
-            evaluations={evaluations}
-            onChangeEvaluations={setEvaluations}
-            onProceedToDashboard={() => setCurrentStep(5)}
-            onReevaluateQuestion={handleRunEvaluation}
-            isEvaluating={isProcessing}
-          />
-        )}
-
-        {/* STEP 5: Final Result Dashboard */}
+        {/* STEP 5: Evaluation & Results */}
         {currentStep === 5 && (
-          <ResultDashboard
-            student={student}
-            evaluations={evaluations}
-            onReset={handleReset}
-            onGoToStep={(step) => setCurrentStep(step)}
-          />
+          <div className="space-y-5 animate-in fade-in duration-200">
+            <div className="bg-white rounded-xl border border-slate-200/90 p-2 inline-flex items-center gap-1 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => setStep5View('evaluation')}
+                className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  step5View === 'evaluation'
+                    ? 'bg-slate-900 text-white shadow-2xs'
+                    : 'text-slate-600 hover:bg-slate-100'
+                }`}
+              >
+                Question-wise Evaluation
+              </button>
+              <button
+                type="button"
+                onClick={() => setStep5View('results')}
+                className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  step5View === 'results'
+                    ? 'bg-blue-600 text-white shadow-2xs'
+                    : 'text-slate-600 hover:bg-slate-100'
+                }`}
+              >
+                Final Result Dashboard
+              </button>
+            </div>
+
+            {step5View === 'evaluation' ? (
+              <EvaluationView
+                evaluations={evaluations}
+                onChangeEvaluations={setEvaluations}
+                onProceedToDashboard={() => setStep5View('results')}
+                onReevaluateQuestion={handleRunEvaluation}
+                isEvaluating={isProcessing}
+              />
+            ) : (
+              <ResultDashboard
+                student={student}
+                evaluations={evaluations}
+                onReset={handleReset}
+                onGoToStep={(step) => setCurrentStep(step)}
+              />
+            )}
+          </div>
         )}
         </main>
       )}
